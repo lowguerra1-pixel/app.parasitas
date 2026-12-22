@@ -1,7 +1,7 @@
 // Checkout do Protocolo: 19 € (preço vem do produto no Stripe), só o front, sem order bumps.
 // MB WAY tem 5% de desconto (o checkout mostra o mesmo total). Os e-mails de entrega saem do webhook
 // do app (funil = "PROTOCOLO"), que também envia o Purchase pela API de Conversões.
-import { stripe, json, EMAIL_OK, FUNIL, PRODUTO } from "../lib/comum.mjs";
+import { stripe, json as jsonBase, cors, EMAIL_OK, FUNIL, PRODUTO } from "../lib/comum.mjs";
 
 // Têm de bater com checkout/index.html (Apple Pay e Google Pay entram pelo "card").
 const METODOS = ["card", "mb_way", "multibanco", "paypal"];
@@ -34,6 +34,8 @@ function navegador(req, d) {
 }
 
 export default async (req) => {
+  const json = (status, body) => jsonBase(status, body, [], cors(req));
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
   if (req.method === "GET") {
     try {
       const p = await produto();

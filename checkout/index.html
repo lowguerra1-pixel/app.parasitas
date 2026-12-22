@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finalizar compra · Protocolo de Desparasitação em 9 Dias</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/img/logo.png" type="image/png">
+<link rel="icon" href="https://appprotocolo.netlify.app/img/logo.png" type="image/png">
 <style>
   :root{--verde:#1F6B3B;--verde-esc:#14512b;--verde-cl:#E8F3EC;--fundo:#F7F7F2;--texto:#1A1A1A;--cinza:#5b6360;--linha:#dfe4df;--laranja:#F59E0B;--verm:#C5382F}
   *{box-sizing:border-box}
@@ -56,7 +56,7 @@ fbq('init','2433269584110942');fbq('track','PageView');
 </head>
 <body>
 <div class="wrap">
-  <header><img src="/img/logo.png" alt="Protocolo Desparasitação Inflamatória" width="92" height="92"></header>
+  <header><img src="https://appprotocolo.netlify.app/img/logo.png" alt="Protocolo Desparasitação Inflamatória" width="92" height="92"></header>
   <div class="seguro">🔒 Pagamento 100% seguro</div>
 
   <section class="card" aria-label="Resumo da encomenda">
@@ -103,6 +103,8 @@ fbq('init','2433269584110942');fbq('track','PageView');
 <script>
 (function () {
   const $ = id => document.getElementById(id);
+  // Fora do appprotocolo (ex.: domínio do funil), a API é chamada no appprotocolo.
+  const API = location.hostname.startsWith('appprotocolo.') ? '' : 'https://appprotocolo.netlify.app';
   const eur = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
   const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   let VALOR = 1900;           // atualizado pelo preço do produto no Stripe
@@ -139,7 +141,7 @@ fbq('init','2433269584110942');fbq('track','PageView');
   let stripe = null;
   (async () => {
     try {
-      const r = await fetch('/api/pagamento');
+      const r = await fetch(API + '/api/pagamento');
       if (!r.ok) throw 0;
       const c = await r.json();
       if (c.produto && Number.isInteger(c.produto.valor)) VALOR = c.produto.valor;
@@ -183,7 +185,7 @@ fbq('init','2433269584110942');fbq('track','PageView');
       const {error: errSubmit} = await window.elements.submit();
       if (errSubmit) throw errSubmit;
       fbq('track', 'AddPaymentInfo', {value: total() / 100, currency: 'EUR'});
-      const r = await fetch('/api/pagamento', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      const r = await fetch(API + '/api/pagamento', {method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({...NAV, email, nome, metodo: METODO, utm: utm()})});
       const d = await r.json();
       if (!r.ok) throw new Error(d.erro);
