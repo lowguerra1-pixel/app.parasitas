@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finalizar compra · Protocolo de Desparasitação em 9 Dias</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/logo.png" type="image/png">
+<style>
+  :root{--verde:#1F6B3B;--verde-esc:#14512b;--verde-cl:#E8F3EC;--fundo:#F7F7F2;--texto:#1A1A1A;--cinza:#5b6360;--linha:#dfe4df;--laranja:#F59E0B;--verm:#C5382F}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+  header{text-align:center;padding:6px 0 10px}
+  header img{width:92px;height:92px}
+  .seguro{display:flex;justify-content:center;gap:6px;align-items:center;font-size:14px;color:var(--verde);font-weight:600;margin-bottom:14px}
+  .card{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:18px;margin-bottom:14px}
+  .resumo{display:flex;gap:14px;align-items:center}
+  .resumo .ic{flex:0 0 64px;height:64px;border-radius:12px;background:var(--verde-cl);display:flex;align-items:center;justify-content:center;font-size:32px}
+  .resumo h1{font-size:18px;line-height:1.3;margin:0 0 4px}
+  .resumo small{color:var(--cinza);font-size:14px;display:block}
+  .preco{margin-top:12px;padding-top:12px;border-top:1px dashed var(--linha);display:flex;justify-content:space-between;align-items:baseline}
+  .preco s{color:var(--cinza);font-size:15px;margin-right:6px}
+  .preco b{font-size:24px;color:var(--verde)}
+  .inclui{margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+  .inclui li{padding:3px 0}
+  h2{font-size:17px;margin:0 0 12px}
+  label.campo{display:block;font-size:15px;font-weight:600;margin:0 0 6px}
+  input.txt{width:100%;font-size:17px;padding:14px;border:1.5px solid #c9d0cb;border-radius:10px;margin-bottom:14px;background:#fff;color:var(--texto)}
+  input.txt:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(31,107,59,.18)}
+  .mbw{display:flex;gap:10px;align-items:center;background:var(--verde-cl);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+  .mbw b{color:var(--verde-esc)}
+  #pagamento{min-height:120px}
+  .total{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700;margin:16px 0 4px}
+  .total .desc{font-size:14px;font-weight:600;color:var(--verde)}
+  button.cta{display:block;width:100%;margin-top:14px;padding:18px;border:0;border-radius:14px;background:var(--verde);color:#fff;font-size:19px;font-weight:800;letter-spacing:.3px;box-shadow:0 5px 0 var(--verde-esc);cursor:pointer}
+  button.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--verde-esc)}
+  button.cta:disabled{opacity:.7;cursor:wait}
+  button.cta:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+  .erro{color:var(--verm);font-size:15px;font-weight:600;margin-top:10px;min-height:1px}
+  .espera{display:none;margin-top:12px;background:#fff7e6;border:1px solid #f3d28a;border-radius:10px;padding:12px;font-size:15px}
+  .espera.on{display:block}
+  .garantia{display:flex;gap:12px;align-items:center}
+  .garantia .selo{flex:0 0 64px;height:64px;border-radius:50%;background:var(--verde);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;font-size:20px}
+  .garantia .selo small{font-size:10px;font-weight:700}
+  .garantia p{margin:0;font-size:15px}
+  .rodape{text-align:center;font-size:13px;color:var(--cinza);margin-top:18px}
+  .demo{padding:16px;text-align:center;color:var(--cinza);font-size:14px;background:var(--verde-cl);border-radius:10px}
+</style>
+<!-- Meta Pixel 2433269584110942 -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2433269584110942');fbq('track','PageView');
+</script>
+<script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="/img/logo.png" alt="Protocolo Desparasitação Inflamatória" width="92" height="92"></header>
+  <div class="seguro">🔒 Pagamento 100% seguro</div>
+
+  <section class="card" aria-label="Resumo da encomenda">
+    <div class="resumo">
+      <div class="ic" aria-hidden="true">🌿</div>
+      <div>
+        <h1>Protocolo de Desparasitação em 9 Dias</h1>
+        <small>Acesso imediato · enviado para o teu e-mail</small>
+      </div>
+    </div>
+    <ul class="inclui">
+      <li>✅ Protocolo completo de 9 dias</li>
+      <li>✅ 6 ebooks bónus</li>
+      <li>✅ 30 dias de acompanhamento</li>
+    </ul>
+    <div class="preco"><span>Total</span><span><s>377 €</s><b data-preco>19,00 €</b></span></div>
+  </section>
+
+  <form id="form" class="card" novalidate>
+    <h2>1. Os teus dados</h2>
+    <label class="campo" for="email">E-mail <small style="font-weight:400;color:var(--cinza)">(é por aqui que recebes o acesso)</small></label>
+    <input class="txt" id="email" type="email" autocomplete="email" inputmode="email" placeholder="o.teu@email.com" required>
+    <label class="campo" for="nome">Nome</label>
+    <input class="txt" id="nome" type="text" autocomplete="name" placeholder="O teu nome" required>
+
+    <h2 style="margin-top:6px">2. Pagamento</h2>
+    <div class="mbw"><span aria-hidden="true">📱</span><div><b>Paga com MB WAY e poupa 5%.</b> O desconto aparece no total.</div></div>
+    <div id="pagamento"></div>
+
+    <div class="total"><span>Total a pagar</span><span><span class="desc" id="descTxt"></span> <span id="total">19,00 €</span></span></div>
+    <button class="cta" id="btn" type="submit">Confirmar compra</button>
+    <div class="espera" id="espera" role="status">📱 <b>Abre a app MB WAY no teu telemóvel</b> e aprova o pagamento. Tens alguns minutos, não feches esta página.</div>
+    <div class="erro" id="erro" role="alert"></div>
+  </form>
+
+  <section class="card garantia">
+    <div class="selo" aria-hidden="true">180<small>DIAS</small></div>
+    <p><b>Garantia de 180 dias.</b> Se não ficares satisfeito, devolvemos o teu dinheiro. Basta responderes ao e-mail de acesso.</p>
+  </section>
+
+  <p class="rodape">Pagamento único, sem subscrição · Acesso imediato por e-mail<br>Os teus dados estão protegidos e são processados pelo Stripe.</p>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const eur = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
+  const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let VALOR = 1900;           // atualizado pelo preço do produto no Stripe
+  let METODO = 'mb_way';      // MB WAY vem aberto por defeito
+  const desconto = () => METODO === 'mb_way' ? Math.round(VALOR * 0.05) : 0;
+  const total = () => VALOR - desconto();
+
+  function render() {
+    $('total').textContent = eur(total());
+    $('descTxt').textContent = desconto() ? '−5% MB WAY ·' : '';
+    document.querySelectorAll('[data-preco]').forEach(e => { e.textContent = eur(VALOR); });
+    if (window.elements) window.elements.update({amount: total()});
+  }
+
+  // cookies da Meta (fbp/fbc) e ID do visitante, para a API de Conversões
+  function lerCookie(k) { const m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+  function gravarCookie(k, v, d) { document.cookie = k + '=' + v + '; Max-Age=' + d * 86400 + '; Path=/; SameSite=Lax; Secure'; }
+  function navegador() {
+    const agora = Date.now();
+    let vid = lerCookie('_prot_vid');
+    if (!/^[a-z0-9-]{8,64}$/i.test(vid)) { vid = crypto.randomUUID ? crypto.randomUUID() : agora.toString(36) + Math.random().toString(36).slice(2); gravarCookie('_prot_vid', vid, 365); }
+    let fbp = lerCookie('_fbp');
+    if (!/^fb\.\d\.\d+\.\d+$/.test(fbp)) { fbp = 'fb.1.' + agora + '.' + Math.floor(1e9 + Math.random() * 9e9); gravarCookie('_fbp', fbp, 90); }
+    let fbc = lerCookie('_fbc');
+    const fbclid = new URLSearchParams(location.search).get('fbclid');
+    if (fbclid && !fbc.endsWith('.' + fbclid)) { fbc = 'fb.1.' + agora + '.' + fbclid; gravarCookie('_fbc', fbc, 90); }
+    return {fbp, fbc, vid, url: location.href};
+  }
+  const NAV = navegador();
+  const utm = () => location.search.slice(1);
+
+  fbq('track', 'InitiateCheckout', {value: VALOR / 100, currency: 'EUR', content_name: 'Protocolo de Desparasitação em 9 Dias'});
+
+  let stripe = null;
+  (async () => {
+    try {
+      const r = await fetch('/api/pagamento');
+      if (!r.ok) throw 0;
+      const c = await r.json();
+      if (c.produto && Number.isInteger(c.produto.valor)) VALOR = c.produto.valor;
+      render();
+      stripe = Stripe(c.publishableKey, {locale: 'pt'});
+      window.elements = stripe.elements({
+        mode: 'payment', amount: total(), currency: 'eur',
+        paymentMethodTypes: ['card', 'mb_way', 'multibanco', 'paypal'],
+        appearance: {theme: 'stripe', variables: {colorPrimary: '#1F6B3B', colorText: '#1A1A1A', fontSizeBase: '16px', borderRadius: '10px'}}
+      });
+      const pag = window.elements.create('payment', {
+        layout: {type: 'accordion', defaultCollapsed: false, radios: true, spacedAccordionItems: false, visibleAccordionItemsCount: 0},
+        paymentMethodOrder: ['mb_way', 'apple_pay', 'google_pay', 'card', 'paypal', 'multibanco'],
+        wallets: {applePay: 'auto', googlePay: 'auto', link: 'never'},
+        fields: {billingDetails: {email: 'never', name: 'never'}}
+      });
+      pag.mount('#pagamento');
+      pag.on('change', ev => { const m = ev && ev.value && ev.value.type; if (m && m !== METODO) { METODO = m; render(); } });
+    } catch (e) {
+      $('pagamento').innerHTML = '<div class="demo">MB WAY · Cartão · Apple Pay · Google Pay · PayPal · Multibanco<br><small>O pagamento seguro ainda não está ligado.</small></div>';
+    }
+  })();
+
+  function retorno() {
+    const q = new URLSearchParams(location.search);
+    ['payment_intent', 'payment_intent_client_secret', 'redirect_status'].forEach(k => q.delete(k));
+    const t = q.toString();
+    return location.origin + '/obrigado/' + (t ? '?' + t : '');
+  }
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('erro').textContent = '';
+    const email = $('email').value.trim().toLowerCase(), nome = $('nome').value.trim();
+    if (!EMAIL_OK.test(email)) { $('erro').textContent = 'Indica um e-mail válido.'; $('email').focus(); return; }
+    if (nome.length < 2) { $('erro').textContent = 'Indica o teu nome.'; $('nome').focus(); return; }
+    if (!stripe) { $('erro').textContent = 'O pagamento ainda não carregou. Atualiza a página.'; return; }
+    const btn = $('btn');
+    btn.disabled = true; btn.textContent = 'A processar…';
+    try {
+      const {error: errSubmit} = await window.elements.submit();
+      if (errSubmit) throw errSubmit;
+      fbq('track', 'AddPaymentInfo', {value: total() / 100, currency: 'EUR'});
+      const r = await fetch('/api/pagamento', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({...NAV, email, nome, metodo: METODO, utm: utm()})});
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.erro);
+      try { localStorage.setItem('prot_email', email); } catch (x) {}
+      if (METODO === 'mb_way') { $('espera').classList.add('on'); btn.textContent = 'À espera da aprovação no MB WAY…'; }
+      const {error} = await stripe.confirmPayment({
+        elements: window.elements, clientSecret: d.clientSecret,
+        confirmParams: {return_url: retorno(), payment_method_data: {billing_details: {name: nome, email}}}
+      });
+      if (error) throw error;
+    } catch (err) {
+      $('espera').classList.remove('on');
+      $('erro').textContent = err.message || 'Não foi possível concluir o pagamento. Tenta novamente.';
+      btn.disabled = false; btn.textContent = 'Confirmar compra';
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O meu protocolo · Protocolo de Desparasitação em 9 Dias</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F6B3B">
+<link rel="icon" href="/img/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/icone.png">
+<link rel="manifest" href="/app.webmanifest">
+<style>
+:root{--verde:#1F6B3B;--esc:#134827;--cl:#E8F3EC;--md:#BFDCC9;--fundo:#F7F7F2;--texto:#1A1A1A;--cinza:#54605A;--linha:#DDE3DC;--alerta:#B5312A;--cta:#F59E0B}
+*{box-sizing:border-box}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+html.grande{font-size:20px}
+body{margin:0;background:var(--fundo);color:var(--texto);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:1.55rem}h2{font-size:1.25rem;margin:30px 0 12px}h3{font-size:1.05rem}
+p{margin:0 0 12px}ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px}h1:focus{outline:none}
+.topo{background:#fff;border-bottom:1px solid var(--linha)}
+.topo div{max-width:560px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--esc);line-height:1.2}
+.topo img{width:46px;height:46px}
+main{max-width:560px;margin:0 auto;padding:22px 16px calc(120px + env(safe-area-inset-bottom))}
+main>div{animation:e .2s ease-out both}@keyframes e{from{opacity:0;transform:translateY(12px)}}
+.abas{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.abas div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.abas a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;min-height:62px;font-size:14px;color:var(--cinza);text-decoration:none;border-top:3px solid transparent}
+.abas a[aria-current]{color:var(--verde);font-weight:700;border-color:var(--verde)}
+.abas svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cx{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:18px;margin:14px 0}.cx>:last-child{margin-bottom:0}
+.cx h3{margin-bottom:8px}
+.cx.v{background:var(--cl);border-color:var(--md)}.cx.a{border:2px solid var(--alerta)}.cx.a h3{color:var(--alerta)}
+.sub{color:var(--cinza)}.peq{font-size:.9rem;color:var(--cinza)}
+.btn{display:block;width:100%;min-height:58px;padding:14px 18px;border:0;border-radius:14px;background:var(--verde);color:#fff;font-weight:700;font-size:1.05rem;text-align:center;text-decoration:none}
+.btn:hover{background:var(--esc)}.btn.s{background:#fff;color:var(--verde);border:2px solid var(--verde)}.btn.w{background:#0B7A3E}
+.btn+.btn{margin-top:10px}
+.hoje{background:var(--verde);color:#fff;border-radius:20px;padding:22px 20px;margin:18px 0;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+.hoje h2{margin:2px 0 6px;font-size:1.4rem}.hoje p{margin:0}.hoje .btn{grid-column:1/-1;background:var(--cta);color:var(--texto);margin-top:10px}
+.hoje .btn:hover{background:#FBAA1F}
+.anel{width:86px;height:86px}.anel text{font-size:25px;font-weight:800;fill:#fff;text-anchor:middle}
+.it{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px;margin-bottom:10px;min-height:72px;color:inherit;text-decoration:none}
+.it:hover{border-color:var(--verde)}.it .ic{flex:0 0 48px;height:48px;border-radius:12px;background:var(--cl);color:var(--esc);display:grid;place-items:center;font-size:1.5rem;font-weight:800}
+.it .t{flex:1}.it b{display:block;line-height:1.3}.it small{font-size:.9rem;color:var(--cinza);display:block;line-height:1.4}
+.it .f{color:var(--verde);font-weight:800;font-size:1.3rem}.it.ok .ic{background:var(--verde);color:#fff}.it.ag{border:2px solid var(--verde)}
+.vis{display:inline-flex;align-items:center;gap:6px;color:var(--verde);font-weight:600;text-decoration:none;min-height:44px;margin-bottom:6px}
+.ck{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--linha);cursor:pointer;min-height:54px}
+.ck:last-child{border:0}.ck input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--verde)}
+.ck input:checked+span{color:var(--cinza);text-decoration:line-through}
+.pts li{position:relative;padding-left:24px;margin-bottom:9px}.pts li::before{content:"";position:absolute;left:5px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--verde)}
+.ps{counter-reset:p}.ps li{counter-increment:p;position:relative;padding:2px 0 0 42px;margin-bottom:12px;min-height:30px}
+.ps li::before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--cl);color:var(--esc);font-weight:700;display:grid;place-items:center}
+.pts li:last-child,.ps li:last-child{margin-bottom:0}
+dl{margin:0}dt{font-weight:700;color:var(--verde)}dd{margin:0 0 12px}dd:last-child{margin:0}
+.nota{border:0;padding:0;margin:0 0 18px}.nota legend{font-weight:600;padding:0;margin-bottom:8px}
+.nota div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.nota label{position:relative}.nota input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.nota label span{display:grid;place-items:center;height:52px;border:2px solid var(--linha);border-radius:12px;font-weight:700;background:#fff}
+.nota input:checked+span{background:var(--verde);border-color:var(--verde);color:#fff}.nota input:focus-visible+span{outline:3px solid #2563EB;outline-offset:2px}
+.ex{display:flex;justify-content:space-between;font-size:.88rem;color:var(--cinza);margin-top:4px}
+.gr{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;height:112px;margin-top:10px}
+.gr div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.85rem;color:var(--cinza);height:100%}
+.gr b{color:var(--texto);line-height:1.3}.gr i{display:block;width:100%;background:var(--verde);border-radius:5px 5px 0 0}.gr .z i{background:var(--linha);height:3px}
+details{border-bottom:1px solid var(--linha)}summary{padding:15px 0;font-weight:600;cursor:pointer;min-height:54px}details p{padding-bottom:6px}
+dialog{border:0;border-radius:18px;padding:22px;max-width:400px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(10,30,18,.55)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--texto);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;width:max-content;max-width:calc(100% - 32px)}.toast.on{opacity:1}
+.roda{width:44px;height:44px;border:4px solid var(--md);border-top-color:var(--verde);border-radius:50%;margin:70px auto;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){main>div{animation:none}}
+</style>
+</head>
+<body>
+<header class="topo"><div><img src="/img/icone.png" alt="" width="46" height="46">Protocolo de 9 Dias</div></header>
+<main id="app"><div class="roda" role="status" aria-label="A carregar"></div></main>
+<nav class="abas" id="abas" aria-label="Menu principal" hidden><div>
+  <a href="#/hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoje</a>
+  <a href="#/dias"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5"/></svg>9 Dias</a>
+  <a href="#/guias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-9-2v15c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v15"/></svg>Guias</a>
+  <a href="#/evolucao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11M12 21V4M20 21v-7"/></svg>Evolução</a>
+  <a href="#/apoio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Apoio</a>
+</div></nav>
+<dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT" style="margin-top:0">Recomeçar os 9 dias?</h2><p>As tarefas, os registos e as listas marcadas neste aparelho vão ser apagados.</p><button class="btn" id="dlgS" type="button">Sim, recomeçar</button><button class="btn s" id="dlgN" type="button">Cancelar</button></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(async function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const app = $('#app');
+
+/* ---- Sessão: o conteúdo só chega se o e-mail tiver uma compra válida ---- */
+let R;
+try {
+  const r = await fetch('/api/acesso', { credentials: 'same-origin' });
+  if (r.status === 401) { location.replace('/'); return; }
+  if (!r.ok) throw 0;
+  R = await r.json();
+} catch (e) {
+  app.innerHTML = '<div><h1>Não foi possível abrir</h1><p>Verifica a tua ligação à internet e tenta outra vez.</p><button class="btn" type="button" onclick="location.reload()">Tentar outra vez</button></div>';
+  return;
+}
+const C = R.conteudo;
+
+/* ---- Progresso: guardado neste aparelho, separado por e-mail ---- */
+const CH = 'prot9:' + R.email;
+const novo = () => ({ lido: false, tarefas: {}, feitos: [], notas: {}, listas: {} });
+let S = novo();
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(CH) || '{}')); } catch (e) {}
+const guardar = () => { try { localStorage.setItem(CH, JSON.stringify(S)); } catch (e) {} };
+let grande = false; try { grande = localStorage.getItem('prot9_letra') === '1'; } catch (e) {}
+document.documentElement.classList.toggle('grande', grande);
+
+let tt; const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2600); };
+const atual = () => (C.dias.find(d => !S.feitos.includes(d.n)) || {}).n;   // primeiro dia por concluir
+const pts = l => `<ul class="pts">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const passos = l => `<ol class="ps">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+const voltar = (h, t) => `<a class="vis" href="${h}">‹ ${t}</a>`;
+const h1 = t => `<h1 tabindex="-1">${esc(t)}</h1>`;
+const item = (href, ic, t, d, cl = '') => `<a class="it ${cl}" href="${href}"><span class="ic" aria-hidden="true">${ic}</span><span class="t"><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="f" aria-hidden="true">›</span></a>`;
+const marca = (id, t) => `<label class="ck"><input type="checkbox" data-l="${esc(id)}" ${S.listas[id] ? 'checked' : ''}><span>${esc(t)}</span></label>`;
+const TAREFAS = [['bebida', 'Bebi o batido do dia'], ['comer', 'Segui as refeições, ao meu jeito'], ['agua', 'Bebi água ao longo do dia'], ['mover', 'Fiz o movimento do dia'], ['noite', 'Cuidei da minha noite']];
+const NOTAS = [['corpo', 'Conforto no corpo'], ['barriga', 'Conforto na barriga'], ['energia', 'Energia'], ['sono', 'Qualidade do sono']];
+
+const ECRAS = {
+  antes: () => `${S.lido ? voltar('#/apoio', 'Apoio') : ''}${h1('Antes de começares')}<p class="sub" style="margin-top:8px">Lê com calma. Demora 1 minuto.</p>
+    <div class="cx">${pts(C.antes)}</div><div class="cx a"><h3>Marca uma consulta se tiveres</h3>${pts(C.sinais)}<p style="margin-top:14px">Em Portugal, podes ligar para o SNS 24: <a href="tel:808242424">808 24 24 24</a>. Em caso de emergência, liga <a href="tel:112">112</a>.</p></div>
+    ${S.lido ? '' : '<button class="btn" type="button" id="li">Li e percebi. Começar</button>'}`,
+
+  hoje: () => {
+    const a = atual(), f = S.feitos.length, d = a && C.dias[a - 1], P = 2 * Math.PI * 36;
+    const anel = `<svg class="anel" viewBox="0 0 86 86" role="img" aria-label="${f} de 9 dias concluídos"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="43" cy="43" r="36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${P}" stroke-dashoffset="${P * (1 - f / 9)}" transform="rotate(-90 43 43)" ${f ? '' : 'opacity="0"'}/><text x="43" y="52">${f}/9</text></svg>`;
+    return `${h1(a ? (f ? 'Que bom ver-te de volta' : 'O teu protocolo começa aqui') : 'Concluíste os 9 dias!')}
+    ${a ? `<section class="hoje"><div><p>Dia ${a} de 9</p><h2>${esc(d.titulo)}</h2></div>${anel}<a class="btn" href="#/dia/${a}">${S.tarefas[a] ? 'Continuar' : 'Começar'} o Dia ${a}</a></section>`
+        : `<section class="hoje"><div><h2>Parabéns pelo teu esforço</h2><p>Agora escolhe o que queres manter.</p></div>${anel}<a class="btn" href="#/guia/90-dias">Ver o plano dos 90 dias</a></section>`}
+    ${f ? '' : `<div class="cx v"><h3>O que recebeste</h3>${pts(['Os 9 dias, com refeições, movimento e rotina da noite', 'A receita da bebida de 2 ingredientes', 'O plano alimentar e o guia de manutenção', '6 guias bónus, para leres quando quiseres'])}</div>`}
+    <h2>Para usares todos os dias</h2>
+    ${item('#/bebida', '🥤', C.bebida.titulo, 'A receita da tua bebida diária')}${item('#/guia/compras', '🛒', 'Lista de compras', 'Tudo para os 9 dias')}${item('#/guia/plano-alimentar', '🥗', 'Plano alimentar', 'Como montar o prato e trocar refeições')}${item('#/evolucao', '📊', 'A tua evolução', 'Compara como te sentes, dia a dia')}`;
+  },
+
+  dias: () => `${h1('Os teus 9 dias')}<p class="sub" style="margin:8px 0 18px">Segue a ordem e avança ao teu ritmo.</p>${C.dias.map(d => { const ok = S.feitos.includes(d.n); return item('#/dia/' + d.n, ok ? '✓' : d.n, `Dia ${d.n}: ${d.titulo}`, ok ? 'Concluído' : d.n === atual() ? 'É aqui que estás' : `${d.movimento.min} minutos de movimento`, ok ? 'ok' : d.n === atual() ? 'ag' : ''); }).join('')}`,
+
+  dia: n => {
+    const d = C.dias[n - 1]; if (!d) return ECRAS.dias();
+    const t = S.tarefas[n] || {}, r = S.notas[n] || {}, ok = S.feitos.includes(d.n);
+    return `${voltar('#/dias', 'Os 9 dias')}${h1(`Dia ${d.n}: ${d.titulo}`)}<p style="margin-top:10px">${esc(d.ideia)}</p>
+    <h2>As tuas 5 tarefas</h2><div class="cx" style="padding-block:6px">${TAREFAS.map(([k, x]) => `<label class="ck"><input type="checkbox" data-t="${k}" ${t[k] ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div>
+    <h2>Bebida</h2>${item('#/bebida', '🥤', C.bebida.titulo, n < 3 ? 'Hoje com meia colher de chá de gengibre' : '1 vez, com o pequeno-almoço')}
+    <h2>Refeições</h2><div class="cx"><dl>${Object.entries(d.refeicoes).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div><p class="peq">Podes trocar por alimentos parecidos. <a href="#/guia/plano-alimentar">Vê como trocar</a>.</p>
+    <h2>Movimento: ${esc(d.movimento.nome)}</h2><div class="cx"><p class="sub">Cerca de ${d.movimento.min} minutos. Deve ser confortável.</p>${passos(d.movimento.passos)}</div>
+    <h2>À noite</h2><div class="cx"><p>${esc(d.noite)}</p></div><div class="cx v"><h3>Dica do dia</h3><p>${esc(d.dica)}</p></div>
+    <h2>Como te sentiste hoje?</h2><div class="cx">${NOTAS.map(([k, x]) => `<fieldset class="nota"><legend>${x}</legend><div>${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="n_${k}" value="${v}" ${r[k] === v ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div><p class="ex"><span>1: muito mau</span><span>5: muito bom</span></p></fieldset>`).join('')}</div>
+    <button class="btn ${ok ? 's' : ''}" type="button" id="fim">${ok ? 'Marcar como não concluído' : `Concluir o Dia ${d.n}`}</button>`;
+  },
+
+  bebida: () => { const b = C.bebida; return `${voltar('#/hoje', 'Hoje')}${h1(b.titulo)}<p style="margin-top:8px">${esc(b.resumo)}</p><h2>Ingredientes, para 1 pessoa</h2><div class="cx">${pts(b.ingredientes)}</div><h2>Como fazer</h2><div class="cx">${passos(b.passos)}</div><h2>Bom saber</h2><div class="cx">${pts(b.notas)}</div><div class="cx a"><h3>Quem deve ter cuidado</h3><p>${esc(b.cuidados)}</p></div>`; },
+
+  guias: () => `${h1('Os teus guias')}${[...new Set(C.guias.map(g => g.grupo))].map(gr => `<h2>${esc(gr)}</h2>${C.guias.filter(g => g.grupo === gr).map(g => item('#/guia/' + g.id, g.icone, g.titulo, g.desc)).join('')}`).join('')}`,
+
+  guia: id => {
+    const g = C.guias.find(x => x.id === id); if (!g) return ECRAS.guias();
+    let extra = '';
+    if (g.tipo === 'compras') extra = C.compras.map(c => `<h2>${esc(c.grupo)}</h2><div class="cx" style="padding-block:6px">${c.itens.map(i => marca('c:' + i, i)).join('')}</div>`).join('');
+    if (g.tipo === 'noventa') extra = C.noventa.map((c, i) => `<h2>${esc(c.mes)}</h2><div class="cx" style="padding-block:6px">${c.metas.map((x, j) => marca(`m:${i}:${j}`, x)).join('')}</div>`).join('');
+    return `${voltar('#/guias', 'Guias')}${h1(g.titulo)}<p class="sub" style="margin-top:8px">${esc(g.desc)}</p>${extra}${g.seccoes.map(s => `<h2>${esc(s.t)}</h2>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.l ? `<div class="cx">${pts(s.l)}</div>` : ''}${s.passos ? `<div class="cx">${passos(s.passos)}</div>` : ''}`).join('')}`;
+  },
+
+  evolucao: () => {
+    const tem = Object.values(S.notas).some(x => Object.keys(x).length);
+    return `${h1('A tua evolução')}<p class="sub" style="margin-top:8px">${tem ? 'As notas que deste em cada dia, de 1 (muito mau) a 5 (muito bom).' : 'Ainda não tens registos. No fim de cada dia, dá uma nota a como te sentiste e ela aparece aqui.'}</p>
+    ${tem ? NOTAS.map(([k, x]) => `<div class="cx"><h3>${x}</h3><div class="gr">${C.dias.map(d => { const v = (S.notas[d.n] || {})[k]; return `<div class="${v ? '' : 'z'}" role="img" aria-label="Dia ${d.n}: ${v ? 'nota ' + v : 'sem registo'}"><b>${v || ''}</b><i ${v ? `style="height:${v * 13}%"` : ''}></i>${d.n}</div>`; }).join('')}</div></div>`).join('') + '<p class="peq">É normal haver dias melhores e piores. Estas notas são a tua perceção e não um exame. Se te sentes pior de dia para dia, fala com o teu médico.</p>' : `<a class="btn" style="margin-top:18px" href="#/dia/${atual() || 9}">Abrir o Dia ${atual() || 9}</a>`}`;
+  },
+
+  apoio: () => `${h1('Apoio')}<div class="cx v"><h3>Ficaste com dúvidas?</h3><p>Podes perguntar o que quiseres sobre o protocolo. A resposta faz parte do que compraste.</p>${R.whatsapp ? `<a class="btn w" href="https://wa.me/${esc(R.whatsapp)}?text=${encodeURIComponent('Olá! Comprei o Protocolo de 9 Dias e tenho uma dúvida.')}" target="_blank" rel="noopener">Falar por WhatsApp</a>` : '<p><b>Responde ao e-mail de acesso que te enviámos</b> depois da compra.</p>'}</div>
+    <h2>Perguntas frequentes</h2>${C.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+    <h2>Saúde e segurança</h2>${item('#/antes', '⚕️', 'Antes de começares', 'Cuidados e sinais para ires ao médico')}
+    <h2>Definições</h2><div class="cx"><label class="ck"><input type="checkbox" id="letra" ${grande ? 'checked' : ''}><span style="text-decoration:none;color:inherit">Letra maior</span></label></div>
+    <button class="btn s" type="button" id="recomecar">Recomeçar os 9 dias</button><button class="btn s" type="button" id="sair">Sair</button>
+    <p class="peq" style="margin-top:18px;overflow-wrap:anywhere">Entraste com ${esc(R.email)}</p>
+    <p class="peq">Este protocolo não substitui diagnóstico, tratamento ou acompanhamento médico, nem deve levar-te a interromper medicação.</p>`
+};
+
+/* ---- Navegação por endereço (#/...), para o botão voltar do telemóvel funcionar ---- */
+let primeira = true;
+function mostrar() {
+  let [, e, p] = (location.hash || '#/hoje').split('/');
+  if (!S.lido) e = 'antes';
+  if (!Object.hasOwn(ECRAS, e)) e = 'hoje';
+  app.innerHTML = `<div>${ECRAS[e](e === 'dia' ? +p : p)}</div>`;
+  $('#abas').hidden = !S.lido;
+  const aba = { hoje: 'hoje', bebida: 'hoje', dias: 'dias', dia: 'dias', guias: 'guias', guia: 'guias', evolucao: 'evolucao', apoio: 'apoio', antes: 'apoio' }[e];
+  $$('#abas a').forEach(a => a.getAttribute('href') === '#/' + aba ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  scrollTo(0, 0);
+  if (!primeira) $('h1', app)?.focus({ preventScroll: true });
+  primeira = false;
+  if (e === 'dia') ligarDia(+p);
+  $$('[data-l]', app).forEach(c => c.onchange = () => { if (c.checked) S.listas[c.dataset.l] = 1; else delete S.listas[c.dataset.l]; guardar(); });
+  const on = (id, f) => { const x = $(id, app); if (x) x.onclick = f; };
+  on('#li', () => { S.lido = true; guardar(); ir('#/hoje'); });
+  on('#letra', ev => { grande = ev.target.checked; document.documentElement.classList.toggle('grande', grande); try { localStorage.setItem('prot9_letra', grande ? '1' : '0'); } catch (x) {} });
+  on('#recomecar', () => $('#dlg').showModal());
+  on('#sair', async () => {
+    try { const r = await fetch('/api/acesso', { method: 'DELETE' }); if (!r.ok) throw 0; localStorage.removeItem('prot_email'); location.href = '/'; }
+    catch (x) { toast('Não foi possível sair. Tenta outra vez.'); }
+  });
+}
+function ir(h) { if (location.hash === h) mostrar(); else location.hash = h; }
+function ligarDia(n) {
+  if (!C.dias[n - 1]) return;
+  $$('[data-t]', app).forEach(c => c.onchange = () => { (S.tarefas[n] = S.tarefas[n] || {})[c.dataset.t] = c.checked; guardar(); });
+  $$('.nota input', app).forEach(c => c.onchange = () => { (S.notas[n] = S.notas[n] || {})[c.name.slice(2)] = +c.value; guardar(); });
+  $('#fim').onclick = () => {
+    if (S.feitos.includes(n)) { S.feitos = S.feitos.filter(x => x !== n); guardar(); mostrar(); return; }
+    S.feitos.push(n); guardar(); toast(`Dia ${n} concluído. Bom trabalho!`); ir('#/hoje');
+  };
+}
+$('#dlgN').onclick = () => $('#dlg').close();
+$('#dlgS').onclick = () => { S = Object.assign(novo(), { lido: true }); guardar(); $('#dlg').close(); toast('Podes começar de novo.'); ir('#/hoje'); };
+addEventListener('hashchange', mostrar);
+mostrar();
+})();
+</script>
+</body>
+</html>

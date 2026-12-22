@@ -1,13 +1,10 @@
-# Protocolo de Desparasitação em 9 Dias
+# App do Protocolo de Desparasitação em 9 Dias
 
-Funil em página única (`index.html`), sem build nem dependências. Para publicar, basta servir esta pasta.
+- `/`: entrada com o e-mail da compra
+- `/area/`: app do cliente (9 dias, bebida, guias, lista de compras, evolução e apoio)
+- `/checkout/` e `/obrigado/`: pagamento pelo Stripe
+- `netlify/lib/conteudo.mjs`: todos os textos do app. Só são enviados a quem tem sessão.
 
-Tudo o que falta preencher está no bloco `CONFIG`, no início do `<script>`:
+Variáveis no Netlify: `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY` e, opcional, `SUPORTE_WHATSAPP` (com indicativo, ex.: 351912345678).
 
-- `checkoutUrl` e `upsellUrl`: links reais de pagamento. Vazios, o checkout fica em modo de demonstração e não cobra.
-- `apresentador`: nome, fotografia e cédula profissional. "Dr." só aparece com a cédula preenchida.
-- `media`: áudios e vídeos. Os leitores só aparecem ao público quando há ficheiro.
-- `depoimentos` e `printWhatsapp`: só testemunhos reais e autorizados.
-- `links`: termos, privacidade e contactos.
-
-Testes: `?preview=1` mostra os espaços por preencher e o botão "Saltar". `?preview=1&etapa=28` abre uma etapa. Depois do pagamento, a plataforma deve regressar a `?etapa=30` (upsell) ou `?etapa=31` (conclusão).
+O repositório contém o conteúdo pago: deve estar privado no GitHub.

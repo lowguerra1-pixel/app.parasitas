@@ -2,582 +2,72 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Protocolo de Desparasitação em 9 Dias</title>
-<meta name="description" content="Uma rotina natural de 9 dias, para fazer em casa, pensada para quem tem mais de 50 anos. Responde ao questionário e vê o teu perfil.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Protocolo de Desparasitação em 9 Dias</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/icone.png">
+<link rel="manifest" href="/app.webmanifest">
 <meta name="theme-color" content="#1F6B3B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231F6B3B'/%3E%3Cpath d='M16 25c0-8 2-13 9-16 0 8-3 12-9 13M16 25c0-5-2-8-8-9 0 5 3 8 8 8' fill='%23fff'/%3E%3C/svg%3E">
 <style>
-:root{
-  --verde:#1F6B3B; --verde-esc:#134827; --verde-cl:#E8F3EC; --verde-md:#BFDCC9;
-  --fundo:#F7F7F2; --texto:#1A1A1A; --suave:#54605A; --linha:#DDE3DC;
-  --alerta:#C5382F; --cta:#F59E0B; --branco:#fff; --raio:16px;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-h1,h2,h3{line-height:1.25;margin:0 0 12px;text-wrap:balance}
-h1{font-size:27px;letter-spacing:-.01em} h2{font-size:23px} h3{font-size:18px}
-p{margin:0 0 14px} ul{margin:0;padding:0;list-style:none}
-button,input{font:inherit;color:inherit} button{cursor:pointer}
-svg{display:block}
-:focus-visible{outline:3px solid #2563EB;outline-offset:3px;border-radius:8px}
-h1:focus,h2:focus{outline:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* Cabeçalho e progresso */
-.topo{position:sticky;top:0;z-index:20;background:var(--branco);border-bottom:1px solid var(--linha)}
-.barra{height:5px;background:var(--verde-cl)}
-.barra i{display:block;height:100%;width:0;background:var(--verde);transition:width .35s ease}
-.topo-in{max-width:520px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;min-height:56px}
-.marca{flex:1;font-weight:700;font-size:15px;line-height:1.2;color:var(--verde-esc)}
-.contador{font-size:14px;color:var(--suave);white-space:nowrap}
-.voltar{width:44px;height:44px;margin-left:-8px;border:0;border-radius:50%;background:var(--verde-cl);color:var(--verde-esc);display:grid;place-items:center;flex:none}
-.voltar[hidden]{display:none}
-.voltar:hover{background:var(--verde-md)}
-
-main{width:100%;max-width:520px;margin:0 auto;padding:24px 16px 36px;flex:1}
-/* Transição entre etapas: fade + deslize para cima, 200 ms */
-.entra{animation:entra .2s ease-out both}
-@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-/* Opções */
-.ajuda{color:var(--suave);font-size:16px;margin-bottom:16px}
-.opcoes{display:grid;gap:12px;margin-top:20px}
-.op{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:14px 16px;text-align:left;background:var(--branco);border:2px solid var(--linha);border-radius:var(--raio);transition:border-color .15s,background .15s}
-.op:hover{border-color:var(--verde-md)}
-.op .ic{font-size:25px;line-height:1;flex:none}
-.op .tx{flex:1;font-weight:600} .op small{display:block;font-weight:400;font-size:15px;color:var(--suave);line-height:1.4;margin-top:2px}
-.op .mk{width:26px;height:26px;border:2px solid #8A968F;border-radius:50%;flex:none;display:grid;place-items:center;color:transparent;font-size:15px;font-weight:700}
-.multi .mk{border-radius:7px}
-.op[aria-pressed=true],.op[aria-checked=true]{border-color:var(--verde);background:var(--verde-cl)}
-.op[aria-pressed=true] .mk,.op[aria-checked=true] .mk{background:var(--verde);border-color:var(--verde);color:#fff}
-.fixo{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(247,247,242,0),var(--fundo) 26%)}
-.btn{display:block;width:100%;min-height:60px;padding:15px 18px;border:0;border-radius:var(--raio);background:var(--cta);color:var(--texto);font-size:18px;font-weight:700;line-height:1.25;text-align:center;box-shadow:0 3px 0 #B97408;transition:transform .1s,box-shadow .1s}
-.btn:hover{background:#FBAA1F}.btn:active{transform:translateY(3px);box-shadow:none}
-.btn[disabled]{background:#DEE2DC;color:#5B645F;box-shadow:none;cursor:not-allowed}
-.btn.sec{background:none;box-shadow:none;color:var(--suave);font-size:16px;font-weight:500;text-decoration:underline;min-height:52px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.chips li{background:var(--verde-cl);color:var(--verde-esc);border-radius:99px;padding:5px 13px;font-size:15px}
-
-/* Blocos */
-.logo{display:block;width:172px;height:auto;margin:0 auto 18px}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
-.trio svg{width:100%;height:auto;border-radius:14px}
-.lista li{position:relative;padding:0 0 0 34px;margin-bottom:12px}
-.lista li::before{content:"✓";position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--verde);color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
-.lista.x li::before{content:"–";background:#7B857F}
-.cx{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;margin:18px 0}
-.cx>:last-child{margin-bottom:0}
-.cx.verde{background:var(--verde-cl);border-color:var(--verde-md)}
-.cx.alerta{border:2px solid var(--alerta)} .cx.alerta h3{color:var(--alerta)}
-.nota{font-size:15px;color:var(--suave);line-height:1.5}
-.sec{margin-top:38px}
-.art img,.art svg{width:100%;height:auto;border-radius:var(--raio)}
-figure{margin:0 0 18px} figcaption{font-size:15px;color:var(--suave);margin-top:8px}
-.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dois figure{margin:0;background:#fff;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
-.dois svg{width:100%;height:auto} .dois figcaption{padding:10px 12px 14px;margin:0;color:var(--texto)}
-.dois b{display:block}
-
-/* Áudio ao estilo WhatsApp */
-.msg{background:#fff;border:1px solid var(--linha);border-radius:4px 18px 18px 18px;padding:14px;margin:18px 0}
-.msg-t{display:flex;align-items:center;gap:12px}
-.foto{width:54px;height:54px;border-radius:50%;flex:none;overflow:hidden;background:var(--verde-md)}
-.foto img,.foto svg{width:100%;height:100%;object-fit:cover}
-.msg-n{font-weight:700;line-height:1.25}.msg-n small{display:block;font-weight:400;font-size:14px;color:var(--suave)}
-.msg-x{margin:12px 0 0}
-.player{display:flex;align-items:center;gap:12px;margin-top:12px;background:#E3F4DA;border-radius:14px;padding:10px 12px}
-.pp{width:48px;height:48px;border:0;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;flex:none}
-.player input{flex:1;min-width:0;accent-color:var(--verde);height:28px}
-.tempo{font-size:14px;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
-video{display:block;width:100%;max-width:320px;aspect-ratio:9/16;margin:18px auto;border-radius:var(--raio);background:#0d1f14}
-.vazio{border:2px dashed #8A968F;border-radius:var(--raio);padding:16px;margin:18px 0;font-size:15px;color:var(--suave);background:#fff}
-.dep{background:#fff;border-left:4px solid var(--verde);border-radius:0 14px 14px 0;padding:16px;margin:14px 0}
-.dep p{margin-bottom:8px}
-
-/* Carregamento */
-.carga{text-align:center;padding:60px 0}
-.roda{width:110px;height:110px;margin:0 auto 28px;border-radius:50%;border:9px solid var(--verde-md);border-top-color:var(--verde);animation:gira 1s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-
-/* Resultado */
-.ind{margin-bottom:18px}.ind-t{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:6px}
-.ind-t b{font-size:20px;color:var(--verde-esc)}
-.ind-b{height:14px;border-radius:9px;background:#E4E8E2;overflow:hidden}
-.ind-b i{display:block;height:100%;width:0;background:var(--verde);border-radius:9px;transition:width .9s ease-out}
-
-/* Oferta */
-.valor li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--linha)}
-.valor li span:last-child{white-space:nowrap;font-weight:600}
-.total{text-align:center;padding-top:16px}.total s{color:var(--suave)}
-.preco{font-size:58px;font-weight:800;line-height:1.1;color:var(--verde-esc)}
-.ebook{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--linha)}
-.ebook:last-child{border:0}.ebook p{margin:0;font-size:16px;color:var(--suave)}.ebook h3{margin-bottom:3px}
-.capa{width:48px;height:62px;border-radius:3px 7px 7px 3px;flex:none;background:var(--verde);border-left:5px solid var(--verde-esc);display:grid;place-items:center;font-size:23px}
-.presente{width:100%;border:2px dashed var(--verde);background:var(--verde-cl);border-radius:var(--raio);padding:22px;text-align:center;font-weight:700}
-.presente span{display:block;font-size:52px;line-height:1.2;animation:abana 2.6s infinite}
-@keyframes abana{0%,72%,100%{transform:none}78%{transform:rotate(-9deg)}84%{transform:rotate(9deg)}90%{transform:rotate(-5deg)}}
-.faq{border-bottom:1px solid var(--linha)}
-.faq button{width:100%;min-height:60px;display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;background:none;padding:14px 2px;text-align:left;font-weight:600}
-.faq button i{font-style:normal;font-size:25px;color:var(--verde);transition:transform .2s;flex:none}
-.faq button[aria-expanded=true] i{transform:rotate(45deg)}
-.faq div{padding:0 2px 16px}
-
-/* Checkout */
-.linha{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
-.linha.tot{border-top:2px solid var(--linha);margin-top:8px;padding-top:14px;font-size:21px;font-weight:700}
-.linha span:last-child{white-space:nowrap}
-.bump{display:flex;gap:14px;align-items:flex-start;border:2px dashed var(--cta);background:#FFF8EA;border-radius:var(--raio);padding:16px;margin:18px 0;cursor:pointer}
-.bump input{width:26px;height:26px;flex:none;accent-color:var(--verde);margin:2px 0 0}
-.campo{display:block;margin-bottom:12px;font-size:15px;color:var(--suave)}
-.campo input{display:block;width:100%;min-height:50px;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;background:#EEF0EB;margin-top:4px}
-
-footer{background:#fff;border-top:1px solid var(--linha);font-size:14px;color:var(--suave);line-height:1.5}
-footer div{max-width:520px;margin:0 auto;padding:22px 16px calc(26px + env(safe-area-inset-bottom))}
-footer nav{display:flex;gap:22px;margin-top:4px} footer a{color:var(--verde-esc);padding:10px 0}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--texto);color:#fff;padding:13px 20px;border-radius:12px;max-width:calc(100% - 32px);transition:.2s;z-index:50;font-size:16px}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.saltar{position:fixed;right:10px;bottom:10px;z-index:40;border:0;border-radius:10px;background:#1A1A1A;color:#fff;padding:10px 14px;font-size:14px}
-@media(min-width:700px){main{padding-top:38px}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.roda{animation:none!important}html{scroll-behavior:auto}}
+  :root{--verde:#1F6B3B;--verde-esc:#14512b;--verde-cl:#E8F3EC;--fundo:#F7F7F2;--texto:#1A1A1A;--cinza:#5b6360;--linha:#dfe4df;--verm:#C5382F}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px;text-align:center}
+  img.logo{width:140px;height:140px;margin:18px 0 8px}
+  .card{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:22px 18px;margin-bottom:14px;text-align:left}
+  h1{font-size:23px;line-height:1.25;margin:0 0 8px;text-align:center}
+  p.sub{margin:0 0 18px;color:var(--cinza);text-align:center}
+  label{display:block;font-size:15px;font-weight:600;margin:0 0 6px}
+  input{width:100%;font-size:18px;padding:15px;border:1.5px solid #c9d0cb;border-radius:10px;background:#fff;color:var(--texto)}
+  input:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(31,107,59,.18)}
+  button.cta{display:block;width:100%;margin-top:14px;padding:18px;border:0;border-radius:14px;background:var(--verde);color:#fff;font-size:19px;font-weight:800;box-shadow:0 5px 0 var(--verde-esc);cursor:pointer}
+  button.cta:disabled{opacity:.7}
+  button:focus-visible{outline:3px solid #F59E0B;outline-offset:3px}
+  .erro{color:var(--verm);font-size:15px;font-weight:600;margin-top:12px}
+  small{color:var(--cinza)}
 </style>
 </head>
 <body>
-<header class="topo">
-  <div class="barra" id="barra" role="progressbar" aria-label="Progresso do questionário" aria-valuemin="0" aria-valuemax="100"><i></i></div>
-  <div class="topo-in">
-    <button class="voltar" id="voltar" type="button" aria-label="Voltar à etapa anterior" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="marca">Protocolo de Desparasitação em 9 Dias</div>
-    <div class="contador" id="contador"></div>
-  </div>
-</header>
-<main id="app"></main>
-<footer><div>
-  <p>Este protocolo não substitui diagnóstico, tratamento ou acompanhamento médico, nem deve levar-te a interromper medicação. Não trata infeções parasitárias. Fala com um profissional de saúde se tiveres sintomas persistentes, condições diagnosticadas ou tomares medicação.</p>
-  <nav aria-label="Informação legal"><a href="#" data-link="termos">Termos</a><a href="#" data-link="privacidade">Privacidade</a><a href="#" data-link="contactos">Contactos</a></nav>
-</div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<div class="wrap">
+  <img class="logo" src="/img/logo.png" alt="Protocolo Desparasitação Inflamatória" width="140" height="140">
+  <form class="card" id="form" novalidate>
+    <h1>Entra na tua área</h1>
+    <p class="sub">Escreve o e-mail que usaste na compra. Não precisas de palavra-passe.</p>
+    <label for="email">E-mail da compra</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="o.teu@email.com" required>
+    <button class="cta" id="btn" type="submit">Entrar</button>
+    <div class="erro" id="erro" role="alert"></div>
+  </form>
+  <p><small>Ainda não compraste? <a href="https://protocolodesinflamacao.acederonline.site/" style="color:var(--verde)">Faz a avaliação gratuita</a>.</small></p>
+</div>
 <script>
-'use strict';
-/* =====================================================================
-   1. CONFIGURAÇÃO — é só aqui que precisas de mexer
-   Abre o site com ?preview=1 para veres os espaços ainda por preencher.
-   ===================================================================== */
-const CONFIG = {
-  preco: 19, bump: 7, upsell: 27,
-  // Link real de pagamento. Vazio = checkout de demonstração (não cobra nada).
-  checkoutUrl: '',       // recebe utm_*, fbclid, gclid e bump=1 quando a oferta adicional está marcada
-  upsellUrl: '',         // link real do upsell; a página de upsell abre com ?etapa=30
-  // "Dr." só aparece quando a cédula profissional estiver preenchida.
-  apresentador: { nome: 'Nuno Soares', cedula: '', foto: '' },
-  // Caminhos dos ficheiros, p. ex. 'media/audio1.mp3'. Vazio = o leitor não aparece ao público.
-  media: { audio1: '', audio2: '', audio3: '', video1: '', video2: '', video3: '' },
-  // Só depoimentos reais e autorizados. etapa: 17 (quiz) ou 28 (oferta).
-  // Exemplo: { etapa: 28, nome: 'Nome', local: 'Cidade', texto: 'Palavras da pessoa' }
-  depoimentos: [],
-  printWhatsapp: '',     // imagem de uma conversa real, com autorização
-  links: { termos: '', privacidade: '', contactos: '' }
-};
-const LOGO = 'data:image/webp;base64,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';
+(function () {
+  const $ = id => document.getElementById(id);
+  // já tem sessão → vai direto para a área
+  fetch('/api/acesso', {credentials: 'same-origin'}).then(r => { if (r.ok) location.replace('/area/'); }).catch(() => {});
+  const q = new URLSearchParams(location.search);
+  let guardado = q.get('email') || ''; try { guardado = guardado || localStorage.getItem('prot_email') || ''; } catch (e) {}
+  if (guardado) $('email').value = guardado;
 
-/* =====================================================================
-   2. ESTADO, SESSÃO E PARÂMETROS DE CAMPANHA
-   ===================================================================== */
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const app = $('#app'), CHAVE = 'pd9_estado';
-const inicial = () => ({ etapa: 1, resp: {}, utm: {}, faq: [], bump: false, metodo: 'MB Way', upsell: false, presente: false });
-let S = inicial();
-try { S = Object.assign(S, JSON.parse(sessionStorage.getItem(CHAVE) || '{}')); } catch (e) {}
-const guardar = () => { try { sessionStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} };
-
-const params = new URLSearchParams(location.search);
-const PREVIEW = params.get('preview') === '1';
-const deCampanha = k => /^utm_/i.test(k) || k === 'fbclid' || k === 'gclid';
-params.forEach((v, k) => { if (deCampanha(k)) S.utm[k] = v; });
-// Repõe os parâmetros no URL se se tiverem perdido (p. ex. ao recarregar)
-(() => {
-  let mudou = false;
-  Object.entries(S.utm).forEach(([k, v]) => { if (!params.has(k)) { params.set(k, v); mudou = true; } });
-  if (mudou) try { history.replaceState(null, '', '?' + params + location.hash); } catch (e) {}
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('erro').textContent = '';
+    const email = $('email').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('erro').textContent = 'Escreve um e-mail válido.'; $('email').focus(); return; }
+    const btn = $('btn'); btn.disabled = true; btn.textContent = 'A verificar…';
+    try {
+      const r = await fetch('/api/acesso', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email})});
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.erro);
+      try { localStorage.setItem('prot_email', email); } catch (x) {}
+      location.href = '/area/';
+    } catch (err) {
+      $('erro').textContent = err.message || 'Não foi possível entrar. Tenta novamente.';
+      btn.disabled = false; btn.textContent = 'Entrar';
+    }
+  });
 })();
-function comUtm(url, extra = {}) {
-  const u = new URL(url, location.href);
-  Object.entries({ ...S.utm, ...extra }).forEach(([k, v]) => u.searchParams.set(k, v));
-  return u.href;
-}
-
-/* Concordâncias: "cansad{o|a}" -> masculino | feminino */
-const homem = () => S.resp[2] === 'homem';
-const G = t => t.replace(/\{([^|{}]*)\|([^|{}]*)\}/g, (_, m, f) => homem() ? m : f);
-const euro = n => n.toFixed(2).replace('.', ',') + ' €';
-const nomeApres = () => (CONFIG.apresentador.cedula ? 'Dr. ' : '') + CONFIG.apresentador.nome;
-const o = (label, value, icon, desc) => ({ label, value, icon, desc });
-
-/* =====================================================================
-   3. ILUSTRAÇÕES (SVG inline)
-   ===================================================================== */
-const svg = (alt, corpo, vb = '0 0 120 120') => `<svg viewBox="${vb}" role="img" aria-label="${alt}">${corpo}</svg>`;
-const ART = {
-  joelho: () => svg('Ilustração de um joelho', '<rect width="120" height="120" fill="#E8F3EC"/><path d="M22 0h42l10 44c4 12 2 20-4 28l-4 48H36l2-46C28 60 24 40 22 0z" fill="#E9B894"/><circle cx="55" cy="56" r="23" fill="#C5382F" opacity=".16"/><circle cx="55" cy="56" r="13" fill="#C5382F" opacity=".3"/><path d="M46 50q9-8 18 0M46 62q9 8 18 0" fill="none" stroke="#9A5C3C" stroke-width="2.5" stroke-linecap="round"/><path d="M88 40l10-6M91 56h12M88 72l10 6" stroke="#C5382F" stroke-width="4" stroke-linecap="round"/>'),
-  barriga: () => svg('Ilustração de uma barriga com desconforto', '<rect width="120" height="120" fill="#FFF3DC"/><path d="M30 0h60c-4 22 8 36 8 62 0 24-14 38-18 58H40c-4-20-18-34-18-58C22 36 34 22 30 0z" fill="#E9B894"/><path d="M33 94h54l-6 26H39z" fill="#1F6B3B"/><circle cx="60" cy="66" r="3" fill="#9A5C3C"/><path d="M42 50q-9 16 0 32M78 50q9 16 0 32" fill="none" stroke="#C5382F" stroke-width="4" stroke-linecap="round"/>'),
-  gengibre: () => svg('Ilustração de gengibre e de uma chávena', '<rect width="120" height="120" fill="#E8F3EC"/><path d="M14 44c-4-14 12-22 20-12 4-18 26-16 24 0 14-10 28 2 18 14 12 6 4 22-10 16-8 12-24 10-26-2-14 6-30-2-26-16z" fill="#D9A760"/><path d="M34 32q4 8 0 14M58 32q-6 6-4 14M40 56q8 2 14-2" fill="none" stroke="#A8762F" stroke-width="2.5" stroke-linecap="round"/><path d="M50 72h46v18a18 18 0 0 1-18 18H68a18 18 0 0 1-18-18z" fill="#1F6B3B"/><path d="M96 78h6a8 8 0 0 1 0 16h-7" fill="none" stroke="#1F6B3B" stroke-width="5"/><path d="M66 66q-5-6 0-12M80 66q-5-6 0-12" fill="none" stroke="#7FAE8E" stroke-width="3" stroke-linecap="round"/>'),
-  cara: () => '<svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" fill="#BFDCC9"/><path d="M7 54c2-13 11-17 20-17s18 4 20 17z" fill="#fff"/><path d="M22 37l5 7 5-7z" fill="#1F6B3B"/><circle cx="27" cy="23" r="11" fill="#E9B894"/><path d="M15 22c-1-12 7-15 13-14 8 0 12 6 11 14-3-5-7-7-12-7s-9 2-12 7z" fill="#6B6F6C"/></svg>',
-  // Pessoa em casa: usada na história e no Antes/Depois; muda com o sexo indicado
-  pessoa(modo) {
-    const pele = '#E9B894', cab = homem() ? '#8D9490' : '#A9825F', antes = modo === 'antes';
-    const cabelo = homem()
-      ? `<path d="M83 44c-2-17 9-23 18-22 11 0 17 8 15 22-5-9-9-10-16-10s-13 2-17 10z" fill="${cab}"/>`
-      : `<path d="M80 66c-6-30 4-45 20-45s26 15 20 45c-4 4-8 2-8-4V42H88v20c0 6-4 8-8 4z" fill="${cab}"/>`;
-    const boca = antes ? 'M95 58q5-4 10 0' : 'M94 55q6 6 12 0';
-    const camisola = antes ? '#8A968F' : '#1F6B3B';
-    return svg(antes ? `Ilustração de ${homem() ? 'um homem' : 'uma mulher'} com ar cansado, em casa` : `Ilustração de ${homem() ? 'um homem' : 'uma mulher'} com uma bebida quente, junto à janela`,
-      `<rect width="200" height="160" fill="${antes ? '#E9EAE5' : '#E8F3EC'}"/><rect x="138" y="18" width="46" height="58" rx="4" fill="${antes ? '#C9CFCB' : '#FCE3AE'}"/><path d="M161 18v58M138 47h46" stroke="#fff" stroke-width="4"/><path d="M58 160c0-46 16-64 42-64s42 18 42 64z" fill="${camisola}"/><rect x="92" y="66" width="16" height="22" fill="${pele}"/><path d="M90 84h20l-4 16H94z" fill="${pele}"/><g transform="translate(0 15)"><circle cx="100" cy="47" r="19" fill="${pele}"/>${cabelo}<path d="${antes ? 'M91 47h5M104 47h5' : 'M91 47q3-3 6 0M103 47q3-3 6 0'}" stroke="#4A3426" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="${boca}" stroke="#4A3426" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>` +
-      (antes ? '<rect x="14" y="128" width="40" height="32" rx="4" fill="#B9A78F"/><circle cx="34" cy="114" r="12" fill="#fff" stroke="#8A968F" stroke-width="3"/><path d="M34 108v7l5 3" stroke="#54605A" stroke-width="2.5" fill="none"/>'
-             : '<path d="M118 118h26v12a12 12 0 0 1-12 12h-2a12 12 0 0 1-12-12z" fill="#fff"/><path d="M126 112q-4-5 0-10M136 112q-4-5 0-10" stroke="#7FAE8E" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M28 160v-34M28 138c-14-2-16-12-14-18 10 0 15 8 14 18zM28 130c0-12 6-18 16-18 1 10-6 18-16 18z" stroke="#1F6B3B" stroke-width="3" fill="#6FA37F"/>'), '0 0 200 160');
-  }
-};
-
-/* =====================================================================
-   4. ETAPAS
-   ===================================================================== */
-const steps = [
-  { id: 1, type: 'intro', next: 2 },
-  { id: 2, type: 'single', question: 'Vamos iniciar a tua avaliação. Para começar: és mulher ou homem?', options: [o('Mulher', 'mulher', '👩'), o('Homem', 'homem', '👨')], next: 3 },
-  { id: 3, type: 'single', question: 'Sentes algum destes sintomas há mais de 1 ano?', content: () => `<ul class="chips">${['Dores nas articulações', 'Inchaço', 'Cansaço', 'Sono trocado', 'Má digestão', 'Rigidez'].map(x => `<li>${x}</li>`).join('')}</ul>`, options: [o('Sinto mais de 1', 'um', '😓'), o('Sinto 2 ou mais', 'dois', '😬')], next: 4 },
-  { id: 4, type: 'single', question: 'Já fizeste alguma desparasitação?', options: [o('Sim, já fiz', 'sim', '✅'), o('Nunca fiz', 'nunca', '❌')], next: 5 },
-  { id: 5, type: 'single', question: 'Quantas vezes procuraste um médico por causa das dores?', options: [o('Apenas uma vez', 'uma', '1️⃣'), o('Várias vezes', 'varias', '🔁'), o('Nunca procurei', 'nunca', '🚫')], next: 6 },
-  { id: 6, type: 'single', question: 'Há quanto tempo sentes estas dores?', options: [o('Menos de 3 meses', 1, '🗓️'), o('Sofro com isto há 6 meses', 2, '😕'), o('Convivo com esta tortura há mais de 1 ano', 3, '😣'), o('Estou a sofrer há décadas com esta enfermidade', 4, '😞')], next: 7 },
-  { id: 7, type: 'single', question: 'Quanto é que estas dores atrapalham a tua vida todos os dias?', options: [o('Pouco', 1, '🙂', 'Sinto algum desconforto, mas faço a minha vida normal.'), o('Mais ou menos', 2, '😐', 'Há dias em que tenho de abrandar.'), o('Muito', 3, '😟', 'Já deixei de fazer coisas de que gostava.'), o('Demais', 4, '😖', 'Até as tarefas mais simples me custam.')], next: 8 },
-  { id: 8, type: 'multi', question: 'Já foste diagnosticad{o|a} com alguma destas condições?', options: [o('Artrose', 'artrose'), o('Artrite', 'artrite'), o('Condromalácia', 'condromalacia'), o('Bursite', 'bursite'), o('Tendinite', 'tendinite'), o('Diabetes tipo 2', 'diabetes'), o('Obesidade ou excesso de peso', 'peso'), o('Hipotiroidismo ou Hashimoto', 'tiroide'), o('SOP ou Endometriose', 'sop'), o('Outras', 'outras'), o('Nenhuma destas', 'nenhuma')], exclusive: 'nenhuma', next: 9 },
-  { id: 9, type: 'advertorial', next: 10 },
-  { id: 10, type: 'single', question: 'Sabias que ignorar sintomas persistentes pode atrasar a descoberta da causa das dores, do inchaço e do cansaço?', options: [o('Sim, sabia', 'sim', '👍'), o('Não fazia ideia', 'nao', '😮')], next: 11 },
-  { id: 11, type: 'single', question: 'Sê sincer{o|a}: achas possível que a tua saúde intestinal esteja a contribuir para o teu inchaço e a tua falta de energia?', options: [o('Concordo', 'sim', '✅'), o('Concordo em parte', 'parte', '🤔'), o('Não concordo', 'nao', '❌')], next: 12 },
-  { id: 12, type: 'multi', question: 'Quais destes alimentos consomes com frequência?', options: [o('Leite e derivados', 'leite', '🥛'), o('Carne vermelha', 'carne', '🥩'), o('Doces e açúcar', 'doces', '🍰'), o('Frituras', 'fritos', '🍟'), o('Pão e massas', 'pao', '🍞'), o('Refrigerante', 'refri', '🥤'), o('Fiambre', 'fiambre', '🥓'), o('Queijo', 'queijo', '🧀'), o('Álcool', 'alcool', '🍷'), o('Nenhum destes', 'nenhum', '🥗')], exclusive: 'nenhum', next: 13 },
-  { id: 13, type: 'multi', question: 'Quais sintomas sentes atualmente?', options: [o('Dor nas articulações', 'dor', '🦵'), o('Rigidez ao acordar', 'rigidez', '🌅'), o('Inchaço', 'inchaco', '🎈'), o('Estalos', 'estalos', '🦴'), o('Formigueiro', 'formigueiro', '✋'), o('Cansaço constante', 'cansaco', '🔋'), o('Dificuldade em dormir', 'sono', '🌙'), o('Problemas digestivos', 'digestao', '🍽️'), o('Nenhum destes', 'nenhum', '🙂')], exclusive: 'nenhum', next: 14 },
-  { id: 14, type: 'single', question: 'Estes sintomas atrapalham a tua vida?', options: [o('Sim', 2, '😕'), o('Atrapalham um pouco', 1, '😐'), o('Estão a acabar comigo', 4, '😫'), o('Antes eu fazia tudo em casa, agora já não consigo', 3, '🏠')], next: 15 },
-  { id: 15, type: 'single', question: 'Em que período é que as dores e o desconforto mais te incomodam?', options: [o('De manhã', 'manha', '🌅'), o('À tarde', 'tarde', '☀️'), o('À noite', 'noite', '🌙')], next: 16 },
-  { id: 16, type: 'single', question: 'Quanto é que estas dores realmente te afetam emocionalmente?', options: [o('Deixam-me triste', 'triste', '😢'), o('Fico irritad{o|a} com facilidade', 'irritacao', '😠'), o('Perco a vontade de sair', 'sair', '🚪'), o('Afetam o meu sono', 'sono', '😴')], next: 17 },
-  { id: 17, type: 'audio', audio: 'audio1', video: 'video1', question: 'Porque é que olhamos para o corpo como um todo', texto: 'Olá! Dores, digestão, sono e energia estão mais ligados do que parece. Quando dormes mal, tudo dói mais. Quando comes à pressa, incha. Por isso, em vez de olhar só para um sintoma, este protocolo organiza pequenos passos para vários momentos do dia.', cta: 'Continuar', next: 18 },
-  { id: 18, type: 'single', question: 'Tens interesse em receber um protocolo de 9 dias, organizado para quem sente dores, inchaço e falta de energia?', options: [o('Sim, quero muito!', 'sim', '🤩'), o('Tenho interesse, mas quero esclarecer dúvidas', 'duvidas', '💬')], next: 19 },
-  { id: 19, type: 'multi', question: 'Que tratamentos ou medicamentos já utilizaste para aliviar as dores?', options: [o('Analgésicos', 'analg', '💊'), o('Anti-inflamatórios', 'anti', '💊'), o('Relaxantes musculares', 'relax', '💊'), o('Suplementos naturais', 'supl', '🌿'), o('Injeções para as dores', 'inj', '💉'), o('Nunca utilizei nenhum tratamento', 'nunca', '🚫')], exclusive: 'nunca', next: 20 },
-  { id: 20, type: 'multi', question: 'Já experimentaste alguma destas soluções alternativas para as dores?', options: [o('Acupuntura', 'acup', '📍'), o('Fisioterapia', 'fisio', '🤸'), o('Chás', 'chas', '🍵'), o('Pomadas', 'pomadas', '🧴'), o('Joelheiras', 'joelh', '🦵'), o('Já gastei muito dinheiro', 'dinheiro', '💶'), o('Ainda não experimentei muitas', 'poucas', '🙂')], exclusive: 'poucas', next: 21 },
-  { id: 21, type: 'single', question: 'Concordas comigo que a nossa saúde é o nosso bem mais importante?', options: [o('Concordo totalmente', 'sim', '💚'), o('Não concordo', 'nao', '👎')], next: 22 },
-  { id: 22, type: 'single', question: 'O que farias se, neste preciso momento, as tuas dores, o inchaço e o cansaço desaparecessem?', content: () => '<p class="ajuda">Imagina só por um instante.</p>', options: [o('Choraria de alegria', 'choro', '🥹'), o('Sentiria um grande alívio', 'alivio', '😌'), o('Sentiria uma energia renovada', 'energia', '⚡'), o('Celebraria cada movimento', 'celebrar', '💃'), o('Ficaria com receio de que voltassem', 'receio', '😟')], next: 23 },
-  { id: 23, type: 'single', question: 'Comprometes-te a seguir o protocolo durante 9 dias em casa?', options: [o('Sim, comprometo-me', 'sim', '🤝'), o('Vou tentar', 'tentar', '🙂')], next: 24 },
-  { id: 24, type: 'single', question: 'Qual seria a melhor parte de viver com menos dor e mais leveza no corpo?', options: [o('Voltar a andar com mais conforto', 'andar', '🚶'), o('Dormir a noite toda', 'dormir', '😴'), o('Aproveitar melhor a família', 'familia', '👨‍👩‍👧'), o('Não depender de ninguém', 'autonomia', '💪'), o('Sentir-me leve outra vez', 'leve', '🪶', 'Sem inchaço, sem cansaço.')], next: 25 },
-  { id: 25, type: 'audio', audio: 'audio2', video: 'video2', question: 'Já temos o que precisamos', texto: 'Obrigado pelas tuas respostas. Com elas vamos organizar o teu perfil e mostrar-te por onde faz mais sentido começares: mobilidade, digestão, sono ou energia. Carrega no botão para veres.', cta: 'Gerar o meu protocolo personalizado ✅', next: 26 },
-  { id: 26, type: 'loading', question: 'A analisar as tuas respostas...', next: 27 },
-  { id: 27, type: 'result', next: 28 },
-  { id: 28, type: 'offer', next: 29 },
-  { id: 29, type: 'checkout', next: 30 },
-  { id: 30, type: 'upsell', next: 31 },
-  { id: 31, type: 'finish', next: 1 }
-];
-const passo = id => steps.find(s => s.id === id);
-const SEM_VOLTAR = [1, 26, 30, 31];
-const ULTIMA = 27; // a barra de progresso fica completa a partir do resultado
-
-/* =====================================================================
-   5. FÓRMULAS DOS INDICADORES (limites: 8% a 96%)
-   ===================================================================== */
-function calcular(r) {
-  const lim = n => Math.min(96, Math.max(8, Math.round(n)));
-  const sint = (r[13] || []).filter(x => x !== 'nenhum'), tem = x => sint.includes(x);
-  const grau = v => ((v || 1) - 1) / 3; // graus 1–4 convertidos em 0–1
-  // Carga de sintomas: base + duração (etapa 3) + 5 por cada sintoma atual (etapa 13)
-  const carga = 12 + ({ dois: 447 / 9, um: 444 / 9 }[r[3]] || 0) + 5 * sint.length;
-  // Dia a dia: intensidade (7), interferência (14) e duração (6)
-  const mobilidade = 10 + grau(r[7]) * 38 + grau(r[14]) * 32 + grau(r[6]) * 16;
-  // Sono, digestão e energia: etapas 3, 13, 15 e 16
-  const sono = 10 + (r[3] === 'dois' ? 14 : 0) + (tem('sono') ? 30 : 0)
-    + ({ noite: 18, tarde: 10, manha: 8 }[r[15]] || 0)
-    + (r[16] ? (r[16] === 'sono' ? 22 : 16) : 0)
-    + (tem('digestao') ? 15 : 0) + (tem('cansaco') ? 15 : 0);
-  // Adesão: interesse (18), compromisso (23) e valor dado à saúde (21)
-  const adesao = 20 + ({ sim: 30, duvidas: 16 }[r[18]] || 0) + ({ sim: 30, tentar: 16 }[r[23]] || 0) + (r[21] === 'sim' ? 16 : 0);
-  return { carga: lim(carga), mobilidade: lim(mobilidade), sono: lim(sono), adesao: lim(adesao) };
-}
-// Pontos de partida sugeridos a partir das respostas
-function focos(r) {
-  const s = r[13] || [], f = [];
-  if (s.includes('dor') || s.includes('rigidez') || s.includes('estalos')) f.push('<b>Mobilidade:</b> movimentos suaves de manhã, antes de começares o dia.');
-  if (s.includes('inchaco') || s.includes('digestao')) f.push('<b>Digestão:</b> refeições mais leves e com horário certo, sobretudo ao jantar.');
-  if (s.includes('sono') || r[16] === 'sono' || r[15] === 'noite') f.push('<b>Sono:</b> uma rotina calma na última hora antes de te deitares.');
-  if (s.includes('cansaco')) f.push('<b>Energia:</b> água, pausas curtas e luz natural ao longo do dia.');
-  if ((r[12] || []).some(x => ['doces', 'refri', 'fritos', 'alcool'].includes(x))) f.push('<b>Alimentação:</b> trocas simples para os doces, fritos ou bebidas que referiste.');
-  return f.length ? f : ['<b>Hábitos de base:</b> hidratação, refeições regulares e movimento diário.'];
-}
-const precisaMedico = () => (S.resp[8] || []).some(x => x !== 'nenhuma');
-
-/* =====================================================================
-   6. COMPONENTES
-   ===================================================================== */
-const vazio = t => PREVIEW ? `<div class="vazio"><b>Por preencher:</b> ${t}</div>` : '';
-function mensagem(chaveAudio, texto) {
-  const a = CONFIG.apresentador, src = CONFIG.media[chaveAudio];
-  return `<div class="msg"><div class="msg-t"><div class="foto">${a.foto ? `<img src="${a.foto}" alt="Fotografia de ${nomeApres()}">` : ART.cara()}</div>
-    <div class="msg-n">${nomeApres()}<small>${a.cedula ? 'Cédula profissional n.º ' + a.cedula : 'Apresentador do protocolo'}</small></div></div>
-    ${src || PREVIEW ? `<div class="player" data-src="${src}"><button class="pp" type="button" aria-label="Reproduzir áudio"></button><input type="range" min="0" max="1000" value="0" aria-label="Posição do áudio"><span class="tempo">0:00</span></div>` : ''}
-    <p class="msg-x">${texto}</p></div>`;
-}
-const video = k => CONFIG.media[k] ? `<video controls playsinline preload="metadata" src="${CONFIG.media[k]}" aria-label="Vídeo com depoimento"></video>` : vazio(`vídeo vertical (media.${k})`);
-function depoimentos(etapa) {
-  const d = CONFIG.depoimentos.filter(x => x.etapa === etapa);
-  return d.length ? d.map(x => `<blockquote class="dep"><p>“${x.texto}”</p><b>${x.nome}</b>, ${x.local}</blockquote>`).join('') + '<p class="nota">Experiências individuais. Os resultados variam de pessoa para pessoa.</p>' : vazio(`depoimentos reais e autorizados da etapa ${etapa}`);
-}
-const CTA = '<button class="btn" type="button" data-next>Aceder ao meu protocolo agora! ✅</button>';
-const AVISO = 'Este protocolo não substitui diagnóstico, tratamento ou acompanhamento médico, nem deve levar-te a interromper medicação. Fala com um profissional de saúde se tiveres sintomas persistentes, condições diagnosticadas ou tomares medicação.';
-
-/* Leitor de áudio: um elemento Audio por leitor, criado só no primeiro toque (sem autoplay) */
-const I_PLAY = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>';
-const I_PAUSA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-let sons = [];
-const mmss = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
-function ligarPlayers() {
-  $$('.player', app).forEach(p => {
-    const b = $('.pp', p), pos = $('input', p), t = $('.tempo', p), src = p.dataset.src;
-    b.innerHTML = I_PLAY;
-    if (!src) { b.onclick = () => toast('Falta indicar o ficheiro de áudio na configuração.'); return; }
-    const a = new Audio(); a.preload = 'metadata'; a.src = src; sons.push(a);
-    const ui = () => { b.innerHTML = a.paused ? I_PLAY : I_PAUSA; b.setAttribute('aria-label', a.paused ? 'Reproduzir áudio' : 'Pausar áudio'); };
-    a.onloadedmetadata = () => t.textContent = mmss(a.duration);
-    a.ontimeupdate = () => { if (a.duration) pos.value = a.currentTime / a.duration * 1000; t.textContent = mmss(a.currentTime || a.duration); };
-    a.onplay = a.onpause = ui;
-    a.onended = () => { a.currentTime = 0; ui(); };
-    b.onclick = () => a.paused ? a.play().catch(() => toast('Não foi possível reproduzir o áudio.')) : a.pause();
-    pos.oninput = () => { if (a.duration) a.currentTime = pos.value / 1000 * a.duration; };
-  });
-}
-let tToast;
-function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tToast); tToast = setTimeout(() => e.classList.remove('on'), 3200); }
-
-/* =====================================================================
-   7. CONTEÚDO DE CADA TIPO DE ETAPA
-   ===================================================================== */
-const EBOOKS = [
-  ['🚶', 'Guia da Mobilidade Diária', 'Movimentos suaves para fazeres em casa, ao teu ritmo.'],
-  ['🥦', 'Alimentos que Ajudam e Alimentos que Atrapalham', 'Uma consulta rápida para decidires o que pôr no prato.'],
-  ['🌙', 'Sono Reparador Depois dos 50', 'Uma rotina simples para preparares melhor a noite.'],
-  ['🌅', 'Rotina Anti-Rigidez Matinal', 'Poucos minutos para começares o dia com mais calma.'],
-  ['🛒', 'Lista de Compras Inteligente', 'O que comprar, organizado por secção do supermercado.'],
-  ['📅', 'Manutenção nos Próximos 90 Dias', 'Como manter os bons hábitos depois dos 9 dias.']
-];
-const FAQ = [
-  ['O que é, ao certo, este protocolo?', 'É um guia de hábitos para 9 dias: uma bebida caseira de 2 ingredientes, sugestões de refeições, movimentos suaves e cuidados com o sono.'],
-  ['Este protocolo elimina parasitas?', 'Não. Não é um tratamento para infeções parasitárias. Só um médico, com as análises adequadas, pode confirmar uma infeção e receitar o tratamento certo. Se tens essa suspeita, marca consulta.'],
-  ['Como recebo o acesso?', 'Por WhatsApp, logo após a confirmação do pagamento.'],
-  ['É difícil de seguir?', 'Não. Cada dia tem poucos passos, explicados com palavras simples e pensados para fazeres em casa.'],
-  ['Preciso de comprar ingredientes caros?', 'Não. A bebida usa ingredientes comuns, que encontras em qualquer supermercado.'],
-  ['Posso fazer se tomar medicação?', 'Fala primeiro com o teu médico ou farmacêutico. O gengibre, por exemplo, pode interferir com anticoagulantes. Nunca interrompas a medicação por tua iniciativa.'],
-  ['Em quanto tempo vou notar diferença?', 'Varia de pessoa para pessoa e não podemos prometer um resultado. O protocolo dura 9 dias e inclui um guia para manteres os hábitos depois disso.'],
-  ['O pagamento é único?', 'Sim. Pagas uma só vez, sem subscrição nem mensalidades.'],
-  ['Como funciona a garantia?', 'Tens 180 dias a contar da compra. Se não ficares satisfeit{o|a}, pedes o reembolso.'],
-  ['Tenho apoio se surgirem dúvidas?', 'Sim. Tens 30 dias de acompanhamento por WhatsApp para esclareceres dúvidas sobre o protocolo.'],
-  ['Também ajuda no inchaço e na falta de energia?', 'O protocolo inclui hábitos de alimentação, hidratação, sono e movimento, que são importantes para a digestão e para a energia. Se os sintomas persistirem, procura um médico.'],
-  ['Vou ter de fazer dieta?', 'Não é uma dieta restritiva. Vais encontrar trocas simples e sugestões de refeições com comida do dia a dia.'],
-  ['Tenho diabetes, Hashimoto ou SOP. Posso seguir?', 'Mostra primeiro o protocolo ao teu médico. Estas condições precisam de acompanhamento e podem exigir adaptações na alimentação.']
-];
-const T = {
-  intro: () => `<img class="logo" src="${LOGO}" width="300" height="297" alt="Protocolo Desparasitação Inflamatória">
-    <h1 tabindex="-1">Dores, inchaço e cansaço depois dos 50? Conhece a rotina natural de 9 dias que fazes em casa</h1>
-    <p>Uma bebida caseira de 2 ingredientes e pequenos hábitos diários para cuidares da digestão, do sono e da mobilidade. Responde ao questionário e vê por onde começar.</p>
-    <div class="trio">${ART.joelho()}${ART.barriga()}${ART.gengibre()}</div>
-    <p><b>Pensado para quem sente:</b></p>
-    <ul class="lista"><li>Dores nas costas ou nos joelhos</li><li>Inchaço e sensação de peso</li><li>Cansaço, sono trocado ou má digestão</li></ul>
-    <div style="margin-top:22px"><button class="btn" type="button" data-next>QUERO APRENDER TAMBÉM</button></div>`,
-
-  pergunta: s => {
-    const multi = s.type === 'multi', r = S.resp[s.id];
-    return `<h2 tabindex="-1" id="q">${G(s.question)}</h2>${s.content ? s.content() : ''}${multi ? '<p class="ajuda">Podes escolher mais do que uma opção.</p>' : ''}
-      <div class="opcoes ${multi ? 'multi' : ''}" role="group" aria-labelledby="q">${s.options.map((x, i) => {
-        const on = multi ? (r || []).includes(x.value) : r === x.value;
-        return `<button class="op" type="button" data-i="${i}" aria-pressed="${on}">${x.icon ? `<span class="ic" aria-hidden="true">${x.icon}</span>` : ''}<span class="tx">${G(x.label)}${x.desc ? `<small>${x.desc}</small>` : ''}</span><span class="mk" aria-hidden="true">✓</span></button>`;
-      }).join('')}</div>${multi ? `<div class="fixo"><button class="btn" type="button" data-next ${r && r.length ? '' : 'disabled'}>Continuar</button></div>` : ''}`;
-  },
-
-  advertorial: () => {
-    const n = homem() ? 'Manuel' : 'Benedita', nc = homem() ? 'Manuel João' : 'Benedita João';
-    return `<article class="art"><h2 tabindex="-1">“Pensei que era da idade.” A história de ${nc}, 56 anos</h2>
-    <figure>${ART.pessoa('antes')}<figcaption>${nc}, personagem fictícia criada para ilustrar este texto.</figcaption></figure>
-    <p>${G(`Todas as manhãs, ${n} precisava de uns bons minutos até conseguir pôr-se de pé. Os joelhos pareciam presos e a barriga já acordava inchada.`)}</p>
-    <p>${G('Durante meses, foi adiando. Dizia à família que estava só cansad{o|a} e que, com esta idade, era normal.')}</p>
-    <p>Quando finalmente falou com a médica de família, percebeu que queixas assim podem ter muitas origens: articulações, tiroide, alimentação, sono, stress ou, em alguns casos, infeções intestinais. Só com avaliação e exames é possível saber.</p>
-    <p>Percebeu também que os hábitos contam. Comer à pressa, dormir pouco e passar o dia ${G('sentad{o|a}')} não ajudavam ${homem() ? 'o Manuel' : 'a Benedita'} a sentir-se melhor.</p>
-    <p>Começou por passos pequenos: uma bebida quente de manhã, jantares mais leves, dez minutos a andar. É essa a ideia deste protocolo: cuidar da rotina, a par do acompanhamento médico.</p>
-    <p class="nota">Conteúdo informativo · História ilustrativa</p></article>
-    <button class="btn" type="button" data-next>Continuar</button>`;
-  },
-
-  audio: s => `<h2 tabindex="-1">${s.question}</h2>${mensagem(s.audio, s.texto)}${video(s.video)}${s.id === 17 ? depoimentos(17) : ''}
-    <button class="btn" type="button" data-next>${s.cta}</button>`,
-
-  loading: s => `<div class="carga"><div class="roda" aria-hidden="true"></div><h2 tabindex="-1">${s.question}</h2><p id="fase" aria-live="polite" class="ajuda">A rever os teus sintomas...</p></div>`,
-
-  result: () => {
-    const c = calcular(S.resp);
-    const ind = [['Carga de sintomas', c.carga], ['Impacto na mobilidade e no dia a dia', c.mobilidade], ['Impacto no sono, digestão e energia', c.sono], ['Potencial de adesão ao protocolo', c.adesao]];
-    return `<h1 tabindex="-1">A tua análise está pronta. Vê o que as tuas respostas mostram</h1>
-    <div class="cx">${ind.map(([n, v]) => `<div class="ind"><div class="ind-t"><span>${n}</span><b>${v}%</b></div><div class="ind-b" role="img" aria-label="${n}: ${v}%"><i data-w="${v}"></i></div></div>`).join('')}
-    <p class="nota">Indicadores calculados a partir das tuas respostas. Não são um diagnóstico médico nem confirmam qualquer infeção ou condição.</p></div>
-    <h2 class="sec">Por onde faz sentido começares</h2><ul class="lista">${focos(S.resp).map(x => `<li>${x}</li>`).join('')}</ul>
-    ${precisaMedico() ? '<div class="cx alerta"><h3>Antes de começares</h3><p>Indicaste uma condição de saúde. Mostra o protocolo ao teu médico ou farmacêutico antes de o iniciares e mantém a tua medicação.</p></div>' : ''}
-    <h2 class="sec">Duas formas de lidar com o desconforto</h2>
-    <div class="cx"><h3>Soluções temporárias</h3><ul class="lista x"><li>Pensar no assunto só quando dói</li><li>Mudar tudo de um dia para o outro e desistir</li><li>Seguir conselhos soltos, sem um plano</li></ul></div>
-    <div class="cx verde"><h3>O nosso Protocolo de 9 Dias</h3><ul class="lista"><li>Um passo claro para cada dia</li><li>Alimentação, movimento e sono no mesmo plano</li><li>Apoio por WhatsApp quando tiveres dúvidas</li></ul></div>
-    <div class="cx"><h3>🫚 O batido de gengibre e o segundo ingrediente</h3><p>A base do protocolo é um batido caseiro de gengibre com mais um ingrediente simples, que talvez já tenhas na cozinha. Dentro do protocolo vais ver qual é, as quantidades e a melhor altura do dia para o tomares.</p></div>
-    <button class="btn" type="button" data-next>Gerar o meu protocolo de 9 dias! ✅</button>`;
-  },
-
-  offer: () => `<h1 tabindex="-1">🤩 Protocolo gerado com SUCESSO!</h1><p><b>O teu protocolo está pronto.</b></p>
-    <p>Protocolo de 9 dias com uma bebida caseira de apenas 2 ingredientes naturais, pensado para te ajudar a criar hábitos que favorecem a digestão, o descanso e a energia do dia a dia.</p>
-    ${mensagem('audio3', 'O teu plano está organizado por dias, para não teres de adivinhar o que fazer a seguir. Lê o dia, faz os passos e, se surgir uma dúvida, fala connosco por WhatsApp.')}
-    ${CTA}
-    <section class="sec"><h2>Antes e depois de teres uma rotina</h2><div class="dois">
-      <figure>${ART.pessoa('antes')}<figcaption><b>Antes</b>Dias sem horário, refeições à pressa e noites agitadas.</figcaption></figure>
-      <figure>${ART.pessoa('depois')}<figcaption><b>Depois</b>Um plano simples, com tempo para cuidares de ti.</figcaption></figure></div>
-      <p class="nota" style="margin-top:10px">Ilustrações. Não representam resultados de clientes.</p></section>
-    <section class="sec"><h2>O que vais receber</h2><ul class="lista"><li>A receita da bebida, com quantidades e horário</li><li>O plano dos 9 dias, passo a passo</li><li>Sugestões de refeições com comida do dia a dia</li><li>Movimentos suaves para fazeres em casa</li><li>Acompanhamento por WhatsApp durante 30 dias</li></ul></section>
-    <section class="sec cx"><h2>Tudo incluído</h2><ul class="valor">${[['Protocolo completo de 9 dias', 97], ['Plano alimentar anti-inflamatório de suporte', 47], ['Acompanhamento por WhatsApp durante 30 dias', 97], ['Guia de manutenção e higiene alimentar', 37], ['Apoio e esclarecimento de dúvidas', 39], ['6 ebooks bónus', 60]].map(([a, b]) => `<li><span>${a}</span><span>${b} €</span></li>`).join('')}</ul>
-      <div class="total">Valor total: <s>377 €</s><br>Por apenas<div class="preco">${CONFIG.preco} €</div><p>ou 5x ${euro(CONFIG.preco / 5)} sem juros, se o método de pagamento permitir</p></div>${CTA}
-      <p class="nota" style="margin-top:14px;text-align:center">Pagamento único · Acesso imediato por WhatsApp · Garantia de 180 dias</p></section>
-    ${CONFIG.media.video3 || CONFIG.depoimentos.some(d => d.etapa === 28) || CONFIG.printWhatsapp || PREVIEW ? `<section class="sec"><h2>Quem já experimentou</h2>${video('video3')}${depoimentos(28)}${CONFIG.printWhatsapp ? `<img src="${CONFIG.printWhatsapp}" alt="Conversa de WhatsApp com uma cliente" style="width:100%;border-radius:16px">` : vazio('imagem de uma conversa real de WhatsApp (printWhatsapp)')}</section>` : ''}
-    <section class="sec"><h2>6 ebooks bónus</h2>${EBOOKS.map(([i, t, d]) => `<div class="ebook"><div class="capa" aria-hidden="true">${i}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('')}<div style="margin-top:18px">${CTA}</div></section>
-    <section class="sec"><h2>Um presente para ti, já agora</h2><div id="presente">${S.presente ? RECEITA : '<button class="presente" type="button"><span aria-hidden="true">🎁</span>Toca para abrires o teu presente gratuito</button>'}</div></section>
-    <section class="sec cx verde"><h2>🛡️ O teu risco é zero</h2><p>Tens <b>180 dias de garantia</b>. Experimenta o protocolo com calma e, se não ficares ${G('satisfeit{o|a}')}, pedes a devolução dos ${CONFIG.preco} €.</p>${CTA}</section>
-    <section class="sec"><h2>Perguntas frequentes</h2>${FAQ.map(([q, a], i) => { const ab = S.faq.includes(i); return `<div class="faq"><button type="button" data-faq="${i}" aria-expanded="${ab}" aria-controls="f${i}">${q}<i aria-hidden="true">+</i></button><div id="f${i}" ${ab ? '' : 'hidden'}>${G(a)}</div></div>`; }).join('')}</section>
-    <section class="sec"><h2>Quantas vezes já ouviste que é normal conviver com isto na tua idade?</h2><p>A idade não te impede de cuidares melhor de ti. Clica no botão abaixo e começa hoje, um dia de cada vez.</p>
-    <div class="cx"><h3>Aviso de saúde</h3><p class="nota">${AVISO}</p></div>${CTA}</section>`,
-
-  checkout: () => {
-    const real = !!CONFIG.checkoutUrl, diabetes = (S.resp[8] || []).includes('diabetes');
-    if (diabetes) S.bump = false; // o jejum pode provocar hipoglicemia: não se propõe a quem indicou diabetes
-    const campos = { 'MB Way': ['Número de telemóvel'], 'Cartão': ['Número do cartão', 'Validade e CVV'], 'PayPal': ['Conta PayPal'] }[S.metodo];
-    return `<h1 tabindex="-1">Resumo da encomenda</h1>
-    ${real ? '' : '<div class="cx alerta"><h3>Checkout de demonstração</h3><p>Nenhum pagamento é cobrado e não recolhemos dados.</p></div>'}
-    <div class="cx"><div class="linha"><span>Protocolo de Desparasitação em 9 Dias + 6 ebooks bónus + 30 dias de acompanhamento</span><span>${euro(CONFIG.preco)}</span></div>
-      ${S.bump ? `<div class="linha"><span>Guia de Jejum Intermitente Avançado</span><span>${euro(CONFIG.bump)}</span></div>` : ''}
-      <div class="linha tot"><span>Total</span><span id="total">${euro(CONFIG.preco + (S.bump ? CONFIG.bump : 0))}</span></div></div>
-    ${diabetes ? '' : `<label class="bump"><input type="checkbox" id="bump" ${S.bump ? 'checked' : ''}><span><b>Guia de Jejum Intermitente Avançado: +${CONFIG.bump} €</b><br>Junta este guia à tua encomenda. <span class="nota">Não faças jejum sem falar com o teu médico se tens diabetes, tomas medicação ou tens historial de perturbações alimentares.</span></span></label>`}
-    ${real ? '' : `<h2>Método de pagamento</h2><div class="opcoes" role="radiogroup" aria-label="Método de pagamento" style="margin:0 0 18px">${[['MB Way', '📱'], ['Cartão', '💳'], ['PayPal', '🅿️']].map(([m, i]) => `<button class="op" type="button" role="radio" data-met="${m}" aria-checked="${S.metodo === m}"><span class="ic" aria-hidden="true">${i}</span><span class="tx">${m}</span><span class="mk" aria-hidden="true">✓</span></button>`).join('')}</div>
-    ${campos.map(c => `<label class="campo">${c}<input disabled placeholder="Desativado na demonstração"></label>`).join('')}`}
-    <button class="btn" type="button" id="confirmar">Confirmar</button>
-    <p class="nota" style="text-align:center;margin-top:16px">Pagamento único, sem subscrição · Garantia 180 dias · Entrega por WhatsApp</p>`;
-  },
-
-  upsell: () => `<p class="ajuda" style="margin:0 0 6px">Oferta pós-compra — última oportunidade</p><h1 tabindex="-1">Acompanhamento VIP 1:1 durante 30 dias</h1>
-    <p>Para quem prefere seguir o protocolo com alguém ao lado.</p>
-    <ul class="lista"><li>Contacto individual para acompanhar os teus 9 dias</li><li>Ajustes à rotina, de acordo com os teus horários e gostos</li><li>Resposta prioritária às tuas dúvidas por WhatsApp</li></ul>
-    <div class="cx total"><div class="preco">${CONFIG.upsell} €</div><p>Pagamento único. Não inclui consultas médicas.</p></div>
-    ${CONFIG.upsellUrl ? '' : '<p class="nota">Demonstração: nenhum valor é cobrado.</p>'}
-    <button class="btn" type="button" data-up="1">Sim, adicionar por ${CONFIG.upsell} €</button><button class="btn sec" type="button" data-up="0" style="margin-top:8px">Não, obrigado. Continuar sem esta oferta</button>`,
-
-  finish: () => {
-    const real = !!CONFIG.checkoutUrl;
-    const linhas = [['Protocolo de 9 Dias', CONFIG.preco], S.bump && ['Guia de Jejum Intermitente Avançado', CONFIG.bump], S.upsell && ['Acompanhamento VIP 1:1', CONFIG.upsell]].filter(Boolean);
-    return `<div style="font-size:52px;line-height:1.3" aria-hidden="true">🌿</div><h1 tabindex="-1">${real ? 'Obrigado pela tua encomenda' : 'Fluxo concluído'}</h1><p>${real ? 'Vais receber o acesso por WhatsApp.' : 'Percorreste o funil do início ao fim.'}</p>
-    ${real ? '' : `<div class="cx">${linhas.map(([n, v]) => `<div class="linha"><span>${n}</span><span>${euro(v)}</span></div>`).join('')}<div class="linha tot"><span>Total demonstrativo</span><span id="total">${euro(linhas.reduce((a, l) => a + l[1], 0))}</span></div><div class="linha"><span>Método escolhido</span><span>${S.metodo}</span></div><p class="nota">Nenhum valor foi cobrado.</p></div>`}
-    <button class="btn" type="button" id="recomecar">Voltar ao início do funil</button>`;
-  }
-};
-const RECEITA = '<div class="cx entra"><h3>🎁 Infusão de gengibre e limão</h3><ul class="lista"><li>Ferve 250 ml de água com 3 rodelas finas de gengibre fresco durante 5 minutos.</li><li>Deixa amornar e junta o sumo de meio limão.</li><li>Bebe devagar, longe da hora de deitar.</li></ul><p class="nota">Se tomas anticoagulantes, tens pedras na vesícula ou azia frequente, fala primeiro com o teu médico ou farmacêutico.</p></div>';
-
-/* =====================================================================
-   8. NAVEGAÇÃO
-   ===================================================================== */
-let timers = [];
-const depois = (f, ms) => timers.push(setTimeout(f, ms));
-// O botão "voltar" do telemóvel acompanha as etapas através do histórico do browser
-const historico = (metodo, id) => { try { history[metodo]({ id }, ''); } catch (e) {} };
-function ir(id, substituir) { historico(substituir ? 'replaceState' : 'pushState', id); mostrar(id); }
-function anterior(id) { return id === 27 ? 25 : id - 1; } // salta o carregamento
-function voltar() { if (!SEM_VOLTAR.includes(S.etapa)) { const a = anterior(S.etapa); historico('replaceState', a); mostrar(a); } }
-addEventListener('popstate', e => {
-  if (S.etapa >= 30) { historico('pushState', S.etapa); return; } // pós-compra: não se volta atrás
-  let id = e.state && e.state.id; if (!id) return;
-  mostrar(id === 26 ? 25 : id >= 30 ? S.etapa : id);
-});
-
-function mostrar(id) {
-  timers.forEach(clearTimeout); timers = [];
-  sons.forEach(a => a.pause()); sons = [];
-  const s = passo(id) || steps[0];
-  S.etapa = s.id; guardar();
-  app.innerHTML = `<div class="entra">${(T[s.type] || T.pergunta)(s)}</div>`;
-  const pct = Math.min(100, (s.id - 1) / (ULTIMA - 1) * 100);
-  $('#barra i').style.width = pct + '%';
-  $('#barra').setAttribute('aria-valuenow', Math.round(pct));
-  $('#contador').textContent = s.id > 1 && s.id < ULTIMA ? `Etapa ${s.id} de ${ULTIMA}` : '';
-  $('#voltar').hidden = SEM_VOLTAR.includes(s.id);
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  if (arrancou) { const h = $('h1,h2', app); if (h) h.focus({ preventScroll: true }); }
-  ligar(s);
-}
-function ligar(s) {
-  $$('[data-next]', app).forEach(b => b.onclick = () => ir(s.next));
-  ligarPlayers();
-  if (s.type === 'single' || s.type === 'multi') $$('.op', app).forEach(b => b.onclick = () => escolher(s, s.options[b.dataset.i].value));
-  if (s.type === 'loading') {
-    // 6 segundos no total, com três mensagens em sequência
-    depois(() => $('#fase').textContent = 'A organizar o teu perfil...', 2000);
-    depois(() => $('#fase').textContent = 'A preparar as recomendações...', 4000);
-    depois(() => ir(s.next, true), 6000);
-  }
-  if (s.type === 'result') depois(() => $$('.ind-b i', app).forEach(i => i.style.width = i.dataset.w + '%'), 120);
-  if (s.type === 'offer') {
-    $$('[data-faq]', app).forEach(b => b.onclick = () => {
-      const i = +b.dataset.faq, abre = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', abre); $('#f' + i).hidden = !abre;
-      S.faq = abre ? [...S.faq, i] : S.faq.filter(x => x !== i); guardar();
-    });
-    const p = $('.presente', app); if (p) p.onclick = () => { S.presente = true; guardar(); $('#presente').innerHTML = RECEITA; };
-  }
-  if (s.type === 'checkout') {
-    const refaz = sel => { const y = scrollY; mostrar(29); scrollTo({ top: y, behavior: 'instant' }); const e = $(sel, app); if (e) e.focus({ preventScroll: true }); };
-    const b = $('#bump'); if (b) b.onchange = () => { S.bump = b.checked; refaz('#bump'); };
-    $$('[data-met]', app).forEach(x => x.onclick = () => { S.metodo = x.dataset.met; refaz(`[data-met="${S.metodo}"]`); });
-    $('#confirmar').onclick = () => { if (CONFIG.checkoutUrl) location.href = comUtm(CONFIG.checkoutUrl, S.bump ? { bump: 1 } : {}); else ir(30); };
-  }
-  if (s.type === 'upsell') $$('[data-up]', app).forEach(b => b.onclick = () => {
-    S.upsell = b.dataset.up === '1'; guardar();
-    if (S.upsell && CONFIG.upsellUrl) location.href = comUtm(CONFIG.upsellUrl); else ir(31);
-  });
-  if (s.type === 'finish') $('#recomecar').onclick = () => { S = Object.assign(inicial(), { utm: S.utm }); guardar(); ir(1); };
-}
-function escolher(s, v) {
-  if (s.type === 'single') {
-    if (timers.length) return; // evita toques duplos
-    S.resp[s.id] = v; guardar();
-    $$('.op', app).forEach((b, i) => b.setAttribute('aria-pressed', s.options[i].value === v));
-    depois(() => ir(s.next), 260); // avanço automático
-    return;
-  }
-  let r = S.resp[s.id] || [];
-  if (r.includes(v)) r = r.filter(x => x !== v);
-  else if (v === s.exclusive) r = [v];                       // a opção exclusiva desmarca as restantes
-  else r = [...r.filter(x => x !== s.exclusive), v];
-  S.resp[s.id] = r; guardar();
-  $$('.op', app).forEach((b, i) => b.setAttribute('aria-pressed', r.includes(s.options[i].value)));
-  $('[data-next]', app).disabled = !r.length;
-}
-
-/* =====================================================================
-   9. ARRANQUE
-   ===================================================================== */
-let arrancou = false;
-$('#voltar').onclick = voltar;
-$$('[data-link]').forEach(a => { const u = CONFIG.links[a.dataset.link]; if (u) a.href = u; else a.onclick = e => { e.preventDefault(); toast('Página disponível em breve.'); }; });
-if (PREVIEW) {
-  const b = document.createElement('button'); b.className = 'saltar'; b.type = 'button'; b.textContent = 'Saltar etapa (teste)';
-  b.onclick = () => ir(passo(S.etapa).next); document.body.append(b);
-}
-// Regresso da plataforma de pagamento: ?etapa=30 (upsell) ou ?etapa=31 (conclusão)
-const alvo = +params.get('etapa');
-if (alvo) { params.delete('etapa'); try { history.replaceState(null, '', '?' + params); } catch (e) {} }
-const inicio = alvo && (PREVIEW ? passo(alvo) : alvo >= 30 && passo(alvo)) ? alvo : S.etapa;
-historico('replaceState', inicio); mostrar(inicio); arrancou = true;
 </script>
 </body>
 </html>
