@@ -6,8 +6,17 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "sk_missing");
 export const FUNIL = "PROTOCOLO";
 export const PRODUTO = "protocolo_9dias"; // ID do produto no Stripe (preço 19 €)
 
-export const json = (status, body, cookies = []) => {
-  const headers = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store" });
+// O checkout também é servido no domínio do funil (cópia estática no repositório pdi), que chama esta API.
+const ORIGENS = [/^https:\/\/protocolodesinflamacao\.acederonline\.site$/, /^https:\/\/[a-z0-9-]+--protocolodesinflamacao\.netlify\.app$/, /^https:\/\/protocolodesinflamacao\.netlify\.app$/];
+export function cors(req) {
+  const o = req.headers.get("origin") || "";
+  return ORIGENS.some((r) => r.test(o))
+    ? { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", Vary: "Origin" }
+    : {};
+}
+
+export const json = (status, body, cookies = [], extra = {}) => {
+  const headers = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store", ...extra });
   for (const c of cookies) headers.append("Set-Cookie", c);
   return new Response(JSON.stringify(body), { status, headers });
 };
