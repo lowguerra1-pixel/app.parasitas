@@ -48,6 +48,10 @@ fbq('init','2433269584110942');fbq('track','PageView');
   const q = new URLSearchParams(location.search);
   const segredo = q.get('payment_intent_client_secret');
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // O checkout também pode estar no domínio do funil (proxy). A área de membros fica sempre no app.
+  const APP = 'https://appprotocolo.acederonline.site';
+  const noApp = location.hostname.startsWith('appprotocolo.');
+  const AREA = noApp ? '/area/' : APP + '/';
   let emailGuardado = ''; try { emailGuardado = localStorage.getItem('prot_email') || ''; } catch (e) {}
 
   function pago(email) {
@@ -55,7 +59,7 @@ fbq('init','2433269584110942');fbq('track','PageView');
       <p>O teu <b>Protocolo de Desparasitação em 9 Dias</b> já é teu.</p>
       <p>Enviámos o acesso para:<br><span class="email">${esc(email)}</span></p>
       <p><small>Não encontras o e-mail? Vê na pasta de spam ou promoções.</small></p>
-      <a class="cta" href="/area/">Aceder ao meu protocolo ✅</a>`;
+      <a class="cta" href="${AREA}${email && email.includes('@') ? '?email=' + encodeURIComponent(email) : ''}">Aceder ao meu protocolo ✅</a>`;
   }
   function falhou() {
     caixa.innerHTML = `<h1>O pagamento não foi concluído</h1><p>Não foi cobrado nenhum valor. Podes tentar outra vez.</p>
@@ -71,7 +75,7 @@ fbq('init','2433269584110942');fbq('track','PageView');
   }
 
   if (!segredo) {
-    caixa.innerHTML = '<h1>Já compraste?</h1><p>Entra na tua área com o e-mail da compra.</p><a class="cta" href="/">Entrar na minha área</a>';
+    caixa.innerHTML = `<h1>Já compraste?</h1><p>Entra na tua área com o e-mail da compra.</p><a class="cta" href="${AREA}">Entrar na minha área</a>`;
     return;
   }
   try {
@@ -99,9 +103,9 @@ fbq('init','2433269584110942');fbq('track','PageView');
       if (pi.status === 'requires_payment_method' || pi.status === 'canceled') { falhou(); return; }
       await new Promise(r => setTimeout(r, 3000)); // MB WAY: à espera da aprovação na app
     }
-    caixa.innerHTML = '<h1>Estamos à espera da confirmação</h1><p>Assim que o pagamento for aprovado, recebes o acesso no teu e-mail.</p><a class="cta" href="/">Entrar na minha área</a>';
+    caixa.innerHTML = `<h1>Estamos à espera da confirmação</h1><p>Assim que o pagamento for aprovado, recebes o acesso no teu e-mail.</p><a class="cta" href="${AREA}">Entrar na minha área</a>`;
   } catch (e) {
-    caixa.innerHTML = '<h1>Obrigado!</h1><p>Se o pagamento foi aprovado, recebes o acesso no teu e-mail.</p><a class="cta" href="/">Entrar na minha área</a>';
+    caixa.innerHTML = `<h1>Obrigado!</h1><p>Se o pagamento foi aprovado, recebes o acesso no teu e-mail.</p><a class="cta" href="${AREA}">Entrar na minha área</a>`;
   }
 })();
 </script>
