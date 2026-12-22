@@ -42,7 +42,9 @@ export default async (req) => {
       return json(200, { publishableKey: process.env.STRIPE_PUBLISHABLE_KEY, produto: p });
     } catch (e) {
       console.error(e);
-      return json(500, { erro: "Não foi possível carregar o produto." });
+      // tipo do erro do Stripe (sem dados sensíveis), para diagnóstico
+      const motivo = !process.env.STRIPE_SECRET_KEY ? "sem_STRIPE_SECRET_KEY" : (e && (e.type || e.code)) || "desconhecido";
+      return json(500, { erro: "Não foi possível carregar o produto.", motivo });
     }
   }
   if (req.method !== "POST") return json(405, { erro: "Método não permitido" });
