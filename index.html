@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Protocolo de Desparasitação em 9 Dias</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/logo.png" type="image/png">
+<style>
+  :root{--verde:#1F6B3B;--verde-esc:#14512b;--verde-cl:#E8F3EC;--fundo:#F7F7F2;--texto:#1A1A1A;--cinza:#5b6360;--linha:#dfe4df;--verm:#C5382F}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px;text-align:center}
+  img.logo{width:140px;height:140px;margin:18px 0 8px}
+  .card{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:22px 18px;margin-bottom:14px;text-align:left}
+  h1{font-size:23px;line-height:1.25;margin:0 0 8px;text-align:center}
+  p.sub{margin:0 0 18px;color:var(--cinza);text-align:center}
+  label{display:block;font-size:15px;font-weight:600;margin:0 0 6px}
+  input{width:100%;font-size:18px;padding:15px;border:1.5px solid #c9d0cb;border-radius:10px;background:#fff;color:var(--texto)}
+  input:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(31,107,59,.18)}
+  button.cta{display:block;width:100%;margin-top:14px;padding:18px;border:0;border-radius:14px;background:var(--verde);color:#fff;font-size:19px;font-weight:800;box-shadow:0 5px 0 var(--verde-esc);cursor:pointer}
+  button.cta:disabled{opacity:.7}
+  button:focus-visible{outline:3px solid #F59E0B;outline-offset:3px}
+  .erro{color:var(--verm);font-size:15px;font-weight:600;margin-top:12px}
+  small{color:var(--cinza)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="/img/logo.png" alt="Protocolo Desparasitação Inflamatória" width="140" height="140">
+  <form class="card" id="form" novalidate>
+    <h1>Entra na tua área</h1>
+    <p class="sub">Escreve o e-mail que usaste na compra. Não precisas de palavra-passe.</p>
+    <label for="email">E-mail da compra</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="o.teu@email.com" required>
+    <button class="cta" id="btn" type="submit">Entrar</button>
+    <div class="erro" id="erro" role="alert"></div>
+  </form>
+  <p><small>Ainda não compraste? <a href="https://protocolodesinflamacao.acederonline.site/" style="color:var(--verde)">Faz a avaliação gratuita</a>.</small></p>
+</div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  // já tem sessão → vai direto para a área
+  fetch('/api/acesso', {credentials: 'same-origin'}).then(r => { if (r.ok) location.replace('/area/'); }).catch(() => {});
+  const q = new URLSearchParams(location.search);
+  let guardado = q.get('email') || ''; try { guardado = guardado || localStorage.getItem('prot_email') || ''; } catch (e) {}
+  if (guardado) $('email').value = guardado;
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('erro').textContent = '';
+    const email = $('email').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('erro').textContent = 'Escreve um e-mail válido.'; $('email').focus(); return; }
+    const btn = $('btn'); btn.disabled = true; btn.textContent = 'A verificar…';
+    try {
+      const r = await fetch('/api/acesso', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email})});
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.erro);
+      try { localStorage.setItem('prot_email', email); } catch (x) {}
+      location.href = '/area/';
+    } catch (err) {
+      $('erro').textContent = err.message || 'Não foi possível entrar. Tenta novamente.';
+      btn.disabled = false; btn.textContent = 'Entrar';
+    }
+  });
+})();
+</script>
+</body>
+</html>

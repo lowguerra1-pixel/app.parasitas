@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compra confirmada · Protocolo de Desparasitação em 9 Dias</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/logo.png" type="image/png">
+<style>
+  :root{--verde:#1F6B3B;--verde-esc:#14512b;--verde-cl:#E8F3EC;--fundo:#F7F7F2;--texto:#1A1A1A;--cinza:#5b6360;--linha:#dfe4df;--verm:#C5382F}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px;text-align:center}
+  img.logo{width:92px;height:92px;margin:6px 0 6px}
+  .card{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:22px 18px;margin-bottom:14px}
+  h1{font-size:24px;line-height:1.25;margin:4px 0 10px}
+  .ok{font-size:46px;line-height:1}
+  p{margin:0 0 12px}
+  .email{display:inline-block;background:var(--verde-cl);color:var(--verde-esc);font-weight:700;padding:6px 12px;border-radius:8px;word-break:break-all}
+  a.cta{display:block;margin-top:16px;padding:18px;border-radius:14px;background:var(--verde);color:#fff;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 5px 0 var(--verde-esc)}
+  a.cta:focus-visible{outline:3px solid #F59E0B;outline-offset:3px}
+  .mb{text-align:left;background:var(--verde-cl);border-radius:12px;padding:14px;margin:12px 0;font-size:16px}
+  .mb div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #cfe3d6}
+  .mb div:last-child{border-bottom:0}
+  .mb b{font-family:ui-monospace,Menlo,monospace;font-size:18px}
+  small{color:var(--cinza)}
+  .roda{width:42px;height:42px;border:4px solid var(--verde-cl);border-top-color:var(--verde);border-radius:50%;margin:10px auto;animation:g 1s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2433269584110942');fbq('track','PageView');
+</script>
+<script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="/img/logo.png" alt="Protocolo Desparasitação Inflamatória" width="92" height="92">
+  <div class="card" id="caixa" aria-live="polite">
+    <div class="roda" aria-hidden="true"></div>
+    <p>A confirmar o teu pagamento…</p>
+  </div>
+  <p><small>Dúvidas? Responde ao e-mail de acesso que te enviámos.</small></p>
+</div>
+<script>
+(async function () {
+  const caixa = document.getElementById('caixa');
+  const q = new URLSearchParams(location.search);
+  const segredo = q.get('payment_intent_client_secret');
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let emailGuardado = ''; try { emailGuardado = localStorage.getItem('prot_email') || ''; } catch (e) {}
+
+  function pago(email) {
+    caixa.innerHTML = `<div class="ok" aria-hidden="true">🎉</div><h1>Compra confirmada!</h1>
+      <p>O teu <b>Protocolo de Desparasitação em 9 Dias</b> já é teu.</p>
+      <p>Enviámos o acesso para:<br><span class="email">${esc(email)}</span></p>
+      <p><small>Não encontras o e-mail? Vê na pasta de spam ou promoções.</small></p>
+      <a class="cta" href="/area/">Aceder ao meu protocolo ✅</a>`;
+  }
+  function falhou() {
+    caixa.innerHTML = `<h1>O pagamento não foi concluído</h1><p>Não foi cobrado nenhum valor. Podes tentar outra vez.</p>
+      <a class="cta" href="/checkout/">Voltar ao pagamento</a>`;
+  }
+  function multibanco(d) {
+    const venc = d.expires_at ? new Date(d.expires_at * 1000).toLocaleDateString('pt-PT') : '';
+    caixa.innerHTML = `<h1>Falta só pagar a referência Multibanco</h1>
+      <p>Paga no multibanco ou no homebanking com estes dados:</p>
+      <div class="mb"><div><span>Entidade</span><b>${esc(d.entity)}</b></div><div><span>Referência</span><b>${esc(d.reference)}</b></div><div><span>Valor</span><b>${esc(d.valor)}</b></div>${venc ? `<div><span>Válida até</span><b>${venc}</b></div>` : ''}</div>
+      <p>Assim que o pagamento for confirmado, recebes o acesso no teu e-mail${emailGuardado ? ` (<b>${esc(emailGuardado)}</b>)` : ''}.</p>
+      ${d.hosted_voucher_url ? `<a class="cta" href="${esc(d.hosted_voucher_url)}" target="_blank" rel="noopener">Ver o talão Multibanco</a>` : ''}`;
+  }
+
+  if (!segredo) {
+    caixa.innerHTML = '<h1>Já compraste?</h1><p>Entra na tua área com o e-mail da compra.</p><a class="cta" href="/">Entrar na minha área</a>';
+    return;
+  }
+  try {
+    const cfg = await (await fetch('/api/pagamento')).json();
+    const stripe = Stripe(cfg.publishableKey);
+    for (let i = 0; i < 40; i++) {
+      const {paymentIntent: pi} = await stripe.retrievePaymentIntent(segredo);
+      if (!pi) break;
+      if (pi.status === 'succeeded') {
+        let ja = false; try { ja = localStorage.getItem('prot_px_' + pi.id) === '1'; localStorage.setItem('prot_px_' + pi.id, '1'); } catch (e) {}
+        // o mesmo eventID do Purchase que o servidor envia pela API de Conversões
+        if (!ja) fbq('track', 'Purchase', {value: pi.amount / 100, currency: 'EUR', content_name: 'Protocolo de Desparasitação em 9 Dias'}, {eventID: pi.id});
+        let email = emailGuardado;
+        try {
+          const r = await fetch('/api/acesso', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({segredo})});
+          const d = await r.json(); if (d.email) email = d.email;
+        } catch (e) {}
+        pago(email || 'o teu e-mail');
+        return;
+      }
+      if (pi.next_action && pi.next_action.multibanco_display_details) {
+        multibanco({...pi.next_action.multibanco_display_details, valor: (pi.amount / 100).toFixed(2).replace('.', ',') + ' €'});
+        return;
+      }
+      if (pi.status === 'requires_payment_method' || pi.status === 'canceled') { falhou(); return; }
+      await new Promise(r => setTimeout(r, 3000)); // MB WAY: à espera da aprovação na app
+    }
+    caixa.innerHTML = '<h1>Estamos à espera da confirmação</h1><p>Assim que o pagamento for aprovado, recebes o acesso no teu e-mail.</p><a class="cta" href="/">Entrar na minha área</a>';
+  } catch (e) {
+    caixa.innerHTML = '<h1>Obrigado!</h1><p>Se o pagamento foi aprovado, recebes o acesso no teu e-mail.</p><a class="cta" href="/">Entrar na minha área</a>';
+  }
+})();
+</script>
+</body>
+</html>
